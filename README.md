@@ -23,7 +23,7 @@ As seções seguem as abas da planilha de controle:
 ## Dados
 
 - Os dados ficam **só no navegador** (localStorage). Nada é enviado a servidor.
-- O app abre com **dados de exemplo fictícios**. No Resumo dá para "Começar do zero"; no rodapé, exportar, importar (JSON) ou restaurar o exemplo.
+- O app começa **zerado**, só com as categorias e as colunas da planilha (contas fixas, cartões e contas). No rodapé dá para exportar, importar (JSON) ou apagar tudo.
 - A planilha original não faz parte do repositório (`.gitignore` bloqueia `*.xlsx` e as exportações).
 
 ## Atalhos

@@ -139,7 +139,7 @@ const COMMANDS = [
   { label: "Tema do sistema", group: "Tema", run: () => setTheme("system") },
   { label: "Exportar dados (JSON)", group: "Dados", run: exportData },
   { label: "Importar dados (JSON)", group: "Dados", run: importData },
-  { label: "Restaurar dados de exemplo", group: "Dados", run: resetData },
+  { label: "Apagar todos os dados", group: "Dados", run: resetData },
 ];
 
 function drawPalette() {
@@ -258,13 +258,13 @@ fileInput.addEventListener("change", async () => {
 });
 
 async function resetData() {
-  const ok = await confirmDialog("Tudo que você lançou neste navegador será apagado e o exemplo volta. Não dá para desfazer.", {
-    title: "Restaurar exemplo",
-    confirmLabel: "Restaurar",
+  const ok = await confirmDialog("Tudo que você lançou neste navegador será apagado e o app volta zerado. Exporte antes se quiser guardar. Não dá para desfazer.", {
+    title: "Apagar tudo",
+    confirmLabel: "Apagar tudo",
   });
   if (!ok) return;
-  store.resetToExample();
-  toast("Dados de exemplo restaurados.");
+  store.resetAll();
+  toast("Dados apagados.");
 }
 
 document.querySelector('[data-action="export"]').addEventListener("click", exportData);

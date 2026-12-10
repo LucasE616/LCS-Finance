@@ -20,7 +20,8 @@ export function load() {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const data = JSON.parse(raw);
-      if (isValid(data)) return (state = data);
+      // Dados de exemplo da primeira versão do protótipo são descartados
+      if (isValid(data) && !data.example) return (state = data);
     }
   } catch {}
   state = seed();
@@ -66,7 +67,7 @@ export function replaceAll(data) {
   });
 }
 
-export function resetToExample() {
+export function resetAll() {
   replaceAll(seed());
 }
 
@@ -105,18 +106,3 @@ export function billsTotal(monthKey) {
   return state.bills.reduce((sum, b) => sum + (row[b.id]?.amount || 0), 0);
 }
 
-// Começar do zero: mantém categorias, contas fixas, cartões e contas (as colunas da planilha)
-// e apaga lançamentos, valores, registros e devedores.
-export function startEmpty() {
-  commit((s) => {
-    s.example = false;
-    s.transactions = [];
-    s.billValues = {};
-    s.billNotes = {};
-    s.invoices = {};
-    s.invoiceNotes = {};
-    s.snapshots = [];
-    s.people = [];
-    s.debts = [];
-  });
-}

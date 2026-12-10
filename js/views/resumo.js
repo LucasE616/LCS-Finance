@@ -1,6 +1,6 @@
 // Resumo do mês: junta as cinco abas da planilha numa tela só.
 import * as store from "../store.js";
-import { html, icon, confirmDialog } from "../ui.js";
+import { html, icon } from "../ui.js";
 import { groupedBars, wireCharts } from "../charts.js";
 import { money, monthLabel, monthShort, addMonths, currentMonth } from "../format.js";
 import { monthNav, txItem, bindTxList, openTransactionForm } from "./lancamentos.js";
@@ -61,10 +61,9 @@ export default {
         </div>
       </header>
       <div class="paper-body">
-        ${s.example
-          ? html`<p class="paper-note"><strong>Dados de exemplo.</strong> Valores e nomes fictícios, só para ver o protótipo. O que você lançar fica
-              apenas neste navegador; no rodapé dá para exportar, importar ou restaurar o exemplo.
-              <button type="button" class="link-btn" data-empty>Começar do zero</button></p>`
+        ${!s.transactions.length && !s.snapshots.length && !s.debts.length
+          ? html`<p class="paper-note"><strong>Tudo zerado.</strong> Comece pelo botão “Lançar” ou pelas abas Fixos, Cartões, Guardado e Devedores.
+              Os dados ficam só neste navegador; no rodapé dá para exportar e importar.</p>`
           : ""}
         <div class="stats">
           ${stat("Entradas", money(t.income), "", "pos")}
@@ -84,7 +83,7 @@ export default {
 
         <section class="paper-section">
           <h2 class="section-title">Entradas e saídas <small>últimos 12 meses</small></h2>
-          ${groupedBars(series)}
+          ${series.some((x) => x.a || x.b) ? groupedBars(series) : html`<p class="empty">O gráfico aparece quando houver lançamentos.</p>`}
         </section>
 
         <div class="grid-2">
@@ -121,13 +120,6 @@ export default {
       })
     );
     root.querySelector("[data-new]").addEventListener("click", () => openTransactionForm());
-    root.querySelector("[data-empty]")?.addEventListener("click", async () => {
-      const ok = await confirmDialog(
-        "Os dados de exemplo saem e ficam só as categorias, contas fixas, cartões e contas da planilha, sem valores.",
-        { title: "Começar do zero", confirmLabel: "Começar" }
-      );
-      if (ok) store.startEmpty();
-    });
     bindTxList(root.querySelector('[data-part="recent"]'));
   },
 };
