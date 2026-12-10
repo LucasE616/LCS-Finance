@@ -1,0 +1,241 @@
+# Arquitetura — LCS Finance
+
+Análise feita em 09/12/2026, com o protótipo estático (`main`, commit `a72b889`) no ar no GitHub Pages.
+Objetivo: sair do protótipo para um sistema **multiusuário, seguro e com IA**, **sem custo inicial** (no máximo o
+domínio no Registro.br), em **TypeScript com Node.js**, que um dia possa ficar **privado** e ser **liberado ou vendido**
+para outras pessoas.
+
+> Os limites dos planos gratuitos mudam com o tempo. Os números abaixo são os conhecidos em 12/2026:
+> **confira na página de preços de cada serviço antes de depender deles.**
+
+Status das decisões: ✅ decidido · 🟡 recomendado, falta o Lucas confirmar · 🔍 em análise
+
+---
+
+## Princípios
+
+1. **Custo zero para começar.** Só planos gratuitos sem cobrança automática. O único gasto previsto é o domínio
+   (opcional; até lá, o endereço `*.pages.dev` é grátis).
+2. **Mesmas regras de segurança e de processo do lucasemanuel.com.br** (ver [Segurança](#segurança) e
+   [CONTRIBUTING.md](../CONTRIBUTING.md)).
+3. **Multiusuário desde o banco**, mesmo enquanto só o Lucas usa: cada linha tem dono, e o banco recusa acesso
+   de outra conta (RLS). Liberar para outras pessoas depois não exige refazer o modelo.
+4. **Portável:** o código da API não fica preso a um provedor. Se um plano gratuito acabar ou apertar, a troca é de
+   hospedagem, não de código.
+5. **Um passo por vez:** cada item do [ROADMAP.md](../ROADMAP.md) vira um PR próprio.
+
+---
+
+## Visão geral (alvo)
+
+```
+                        ┌──────────────────────────── Cloudflare (grátis) ─────────────────────────────┐
+ Navegador / PWA        │  Pages: arquivos estáticos + _headers (CSP, HSTS...)                         │
+ (TypeScript, offline)  │  Pages Functions /api/* (TypeScript + Hono)                                  │
+        │               │    ├─ /api/ia/*      → provedor de IA (Gemini primeiro; chave só aqui)       │
+        │  HTTPS        │    ├─ /api/admin/*   → convites e acessos (usa a service key do Supabase)    │
+        ├──────────────►│    └─ (futuro) webhooks de pagamento                                         │
+        │               │  Cron Trigger: mantém o Supabase acordado                                    │
+        │               └───────────────────────────────────────────────────────────────────────────────┘
+        │  supabase-js (chave pública + sessão do usuário)
+        ▼
+ Supabase (grátis): Auth + PostgreSQL com RLS (cada linha só para o dono)
+        ▲
+        │  pg_dump agendado, criptografado
+ GitHub Actions (cron) ──► Cloudflare R2 ou Oracle Object Storage (backups)
+```
+
+- **Leituras e escritas comuns** (lançamentos, cartões, contas...) vão direto do navegador ao Supabase, com a sessão do
+  usuário. Quem garante que ninguém lê dado alheio é o **RLS do Postgres**, não o front-end.
+- **A API própria (Functions)** fica só para o que precisa de segredo ou de regra no servidor: IA, administração de
+  usuários e, no futuro, cobrança. Isso economiza a cota de requisições e reduz o código de servidor.
+- **O app continua funcionando offline** (PWA, como hoje) e sincroniza quando a conexão volta.
+
+---
+
+## Camada por camada
+
+### Linguagem e ambiente — ✅ TypeScript + Node.js
+
+- **TypeScript** em tudo (front, API, regras de negócio e testes), com `strict`. JavaScript só em arquivos de
+  configuração que exigirem.
+- **Node.js LTS** é o ambiente de desenvolvimento, build, testes e scripts (Vite, Vitest, wrangler, migrações).
+- Em produção a API roda no runtime do Cloudflare (V8, com `nodejs_compat` para as APIs do Node mais usadas). A API usa o
+  **Hono**, que roda igual no Cloudflare e no Node (`@hono/node-server`): mover para uma VM com Node (Oracle, plano B)
+  é trocar o ponto de entrada, não reescrever.
+- O MVP em Python (FastAPI) + React, que existe só na pasta local do Lucas, **não continua**. Ele serve de referência das
+  regras já testadas (centavos, faturas, parcelas, recorrências), que serão portadas para `packages/core`.
+
+### Front-end — 🟡 TypeScript sem framework, com Vite
+
+| Opção | Prós | Contras |
+|---|---|---|
+| **TS sem framework + Vite** (recomendado) | Reaproveita o protótipo, segue o "sem framework" do site, bundle pequeno, PWA já pronto | Mais código manual de interface |
+| React + Vite | Ecossistema grande; o MVP local já tinha telas em React | Dependência pesada; reescrever o protótipo; foge do padrão do site |
+
+Decisão pendente do Lucas. A recomendação mantém a identidade e o PWA do protótipo e só adiciona tipagem e build.
+
+### Hospedagem do front e da API — ✅ Cloudflare Pages + Pages Functions
+
+- **Por quê:** é o que o lucasemanuel.com.br já usa (mesmo fluxo, mesmos `_headers`, preview por PR), funciona com
+  **repositório privado** no plano grátis e põe a API no **mesmo domínio** (sem CORS, CSP simples).
+- **GitHub Pages não serve:** em conta gratuita ele **não publica repositório privado**. A troca para o Cloudflare é
+  pré-requisito para fechar o repositório.
+- Limites grátis conhecidos: builds mensais limitados (centenas), banda sem limite, Functions dentro da cota do Workers
+  (100 mil requisições/dia, CPU curta por requisição). Sobra para uso pessoal e os primeiros usuários.
+
+### Banco de dados — 🟡 PostgreSQL no Supabase
+
+O PostgreSQL é viável e é a escolha recomendada: relacional (combina com lançamentos, faturas e parcelas), com
+transações, `numeric`/inteiros para dinheiro e **Row Level Security** para separar usuários.
+
+| Opção | Grátis | Prós | Contras |
+|---|---|---|---|
+| **Supabase** (recomendado) | 2 projetos, ~500 MB de banco, Auth com ~50 mil usuários/mês | Postgres + **Auth** + RLS + API prontos; migrações em SQL no repositório | **Pausa o projeto após ~7 dias sem uso** (resolvido com o Cron do Cloudflare); sem backup baixável no grátis (resolvido com o `pg_dump` agendado) |
+| Neon | ~0,5 GB, suspende e acorda sozinho | Postgres puro, branches de banco | Sem Auth no mesmo pacote; mais peças para montar o login |
+| Postgres numa VM da Oracle | Tudo que couber na VM | Controle total | Atualizações, segurança e backups por conta do Lucas; risco de a Oracle recuperar VM ociosa |
+| Cloudflare D1 | 5 GB | Na mesma conta do Pages | SQLite, sem RLS nem Auth; serve para cache, não para o banco principal |
+| Oracle Autonomous DB | 2 bancos de 20 GB | Bem generoso | É Oracle Database, não PostgreSQL |
+
+### Login e acesso de outras pessoas — 🟡 Supabase Auth
+
+- E-mail e senha ou link mágico; **cadastro público desligado**: só entra quem for convidado.
+- Tabela `profiles` com `role` (`admin` ou `user`) e `status` (`ativo`, `suspenso`, e no futuro o plano).
+- O **painel administrativo** (evolução da tela Ajustes) usa a rota `/api/admin/*`, a única com a chave de serviço do
+  Supabase, para convidar, liberar e suspender contas.
+- Venda (futuro): webhook do Mercado Pago ou Stripe chega numa Function, que atualiza o plano do perfil. Só quando
+  houver venda; nenhum dos dois cobra para ficar parado.
+
+### IA — ✅ provedor plugável, começando pelo Gemini grátis
+
+- Interface única (`IaProvider`) na API, com o **Gemini** (plano gratuito do Google AI Studio) como primeiro provedor e
+  espaço para outros por API (OpenAI, Anthropic, modelos locais) e para o usuário **trazer a própria chave**.
+- Mesmo padrão do `functions/api/perguntar.js` do site: chave como segredo do Cloudflare (`GEMINI_API_KEY`), modelo
+  configurável (`GEMINI_MODEL`), limite de tamanho, limite de pedidos por IP, recusa de outras origens, resposta em
+  texto puro mostrada com `textContent`.
+- **Cuidado com o plano grátis do Gemini:** pelos termos dos serviços gratuitos, o Google **pode usar o que é enviado
+  para melhorar os produtos dele, com revisão humana**. Para dados financeiros isso exige:
+  1. **Só os dados do próprio Lucas** no plano grátis, com consentimento explícito na tela (aviso na primeira vez,
+     como o `ask` do terminal do site).
+  2. **Mínimo de dados:** totais e categorias agregados; nunca nomes de pessoas (Devedores), OBS ou descrições livres
+     sem filtro.
+  3. **Para outros usuários:** IA só com plano pago do provedor ou com a chave do próprio usuário, e citada na política
+     de privacidade (LGPD).
+- Os limites do plano grátis (pedidos por minuto e por dia) variam por modelo: o app mostra uma mensagem clara quando
+  o limite acaba, sem travar o resto.
+
+### Backups — 🟡 GitHub Actions + armazenamento grátis
+
+- Um workflow agendado (diário ou semanal) roda `pg_dump`, **criptografa** o arquivo (chave fora do repositório) e envia
+  para o **Cloudflare R2** (10 GB grátis) ou para o **Oracle Object Storage** (20 GB no Always Free).
+- Teste de restauração periódico, num projeto Supabase separado.
+
+### Oracle Cloud (Always Free) — 🔍 plano B, fora do caminho principal
+
+- Generoso (VMs ARM, 200 GB de disco, Object Storage), mas pede cartão na verificação da conta, exige manutenção do
+  servidor e pode recuperar VMs ociosas.
+- Papel previsto: destino de backups e **plano B** para rodar a API em Node (Hono) e/ou o Postgres se os limites do
+  Cloudflare ou do Supabase apertarem.
+
+### Domínio — 🔍 Registro.br, quando fizer sentido
+
+- Até lá: `lcs-finance.pages.dev` (grátis). Depois: `.com.br` no Registro.br (cerca de R$ 40 por ano), com DNS no
+  Cloudflare, como o lucasemanuel.com.br. Alternativa sem custo: subdomínio do próprio site
+  (ex.: `finance.lucasemanuel.com.br`).
+- Sem e-mail no domínio: TXT `v=spf1 -all` e `v=DMARC1; p=reject;`, como no site.
+
+---
+
+## Custos
+
+| Item | Custo |
+|---|---|
+| Cloudflare Pages, Functions, Cron, R2 (até 10 GB) | R$ 0 |
+| Supabase (plano Free) | R$ 0 |
+| Gemini API (plano gratuito) | R$ 0 |
+| GitHub (repositório privado, Actions dentro da cota) | R$ 0 |
+| Oracle Always Free (se usar) | R$ 0 (pede cartão só para verificar) |
+| Domínio `.com.br` (opcional) | ~R$ 40/ano |
+
+**Pontos de atenção com custo zero:**
+
+- **Regras de proteção de branch (rulesets) em repositório privado exigem plano pago do GitHub.** Enquanto o
+  repositório for público, o fluxo `develop`/`main` fica protegido como no site; ao fechar, as regras passam a valer
+  só por disciplina (e pelo CI), a menos que o Lucas assine o GitHub Pro.
+- O GitHub Actions em repositório privado tem cota mensal de minutos: CI enxuto e backups com pouca duração.
+- Nenhum serviço deve ficar com cartão cadastrado para cobrança automática.
+
+---
+
+## Estrutura do repositório (alvo)
+
+```
+apps/web/            PWA em TypeScript (o protótipo atual migrado), build com Vite
+functions/api/       Pages Functions (Hono): ia, admin
+packages/core/       regras de negócio puras e testadas: dinheiro em centavos, faturas, parcelas, recorrências
+supabase/            migrações SQL, políticas RLS e seed das categorias
+docs/                ARQUITETURA.md e decisões
+.github/             CI, template de PR, CODEOWNERS
+```
+
+Workspaces do npm (sem ferramenta extra). Até a migração (item 6 do roadmap), o protótipo continua na raiz.
+
+---
+
+## Modelo de dados (rascunho)
+
+Dinheiro sempre em **centavos (inteiro)**; datas em `date`; todo registro com `user_id` (dono) e RLS
+`user_id = auth.uid()`.
+
+| Tabela | Vem de |
+|---|---|
+| `profiles` (papel, status, preferências) | Ajustes → Preferências |
+| `categories` | Ajustes → Categorias |
+| `accounts` (bancos e contas, tipo) | Ajustes → Bancos e contas / Guardado |
+| `cards` (fechamento, vencimento, limite) | Ajustes → Cartões |
+| `bills` (contas fixas: categoria, vencimento, valor padrão) | Ajustes → Contas fixas |
+| `bill_values` (mês, valor, previsto, pago) | Fixos |
+| `invoices` (mês, cartão, valor, pago) | Cartões |
+| `transactions` (data, tipo, valor, categoria, descrição, OBS) | Lançamentos |
+| `snapshots` + `snapshot_values` | Guardado |
+| `people`, `debts`, `debt_payments` | Devedores |
+| `ai_usage` (contagem por usuário e dia) | Limite de uso da IA |
+
+O JSON exportado pelo protótipo (rodapé → Exportar) será importável na primeira versão com banco.
+
+---
+
+## Segurança
+
+Herdado do lucasemanuel.com.br (CLAUDE.md, CONTRIBUTING.md e `_headers` de lá):
+
+- **CSP estrito** no `_headers`: só recursos do próprio domínio (mais o domínio do Supabase em `connect-src`).
+  Proibido `<script>`/`<style>` inline, atributo `style=""` e `on*=""`. Recurso externo novo = CSP no mesmo PR, testado
+  no preview (console sem `Refused to`).
+- HSTS (começando curto), `X-Frame-Options: DENY`/`frame-ancestors 'none'`, `nosniff`, `Referrer-Policy`,
+  `Permissions-Policy`, `noindex` fora da produção.
+- **Segredos só no Cloudflare** (e `.dev.vars` local, no `.gitignore`); nunca no Git nem no front-end.
+- Conteúdo vindo da IA ou do usuário sempre com `textContent` ou escapado.
+- Fluxo por PR, `main` e `develop` protegidas, CODEOWNERS, SECURITY.md com relato privado, 2FA e e-mail noreply nos commits.
+
+Específico do LCS Finance:
+
+- **RLS ligado em todas as tabelas**, com teste automatizado que tenta ler dado de outro usuário e precisa falhar.
+- A **chave de serviço do Supabase** só existe nas Functions; o front-end usa apenas a chave pública (anon), que sozinha
+  não lê nada sem sessão.
+- Validação de entrada nas Functions (tamanho, tipos, esquema) e limite de pedidos (memória da instância + regra de
+  rate limiting do Cloudflare).
+- Dependabot e varredura de segredos do GitHub ligados.
+- **Dados reais nunca no repositório:** a planilha pessoal, exportações JSON e dumps ficam fora (`.gitignore`). Dados de
+  exemplo, quando existirem, são fictícios.
+- LGPD antes do primeiro usuário externo: política de privacidade, termos, exportar e excluir a conta.
+
+---
+
+## Decisões pendentes (para o Lucas)
+
+1. Front-end: **TS sem framework** (recomendado) ou React.
+2. Banco e login: **Supabase** (recomendado), Neon ou Postgres na Oracle.
+3. Nome e momento do domínio (ou subdomínio do lucasemanuel.com.br).
+4. Quando fechar o repositório (depois de migrar para o Cloudflare Pages) e se vale o GitHub Pro para manter as
+   regras de branch.

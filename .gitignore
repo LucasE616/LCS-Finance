@@ -10,3 +10,13 @@ lcs-finance-*.json
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Segredos locais (chaves de API, Supabase)
+.env
+.env.*
+.dev.vars
+
+# Dumps de banco e backups
+*.sql.gz
+*.dump
+backups/

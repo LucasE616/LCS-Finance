@@ -1,0 +1,88 @@
+# Roadmap
+
+Do protótipo ao sistema multiusuário com IA, **um item por vez**, cada um no seu PR. Esforço: **baixo**, **médio** ou
+**alto**. Arquitetura e motivos de cada escolha: [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
+
+Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro item · ⏸ arquivado · 🔍 possibilidade a analisar
+
+## Fase 0 — Protótipo e organização
+
+1. 🟡 **Organização do projeto** (baixo). Feito em 09/12/2026: `CLAUDE.md`, este roadmap, `docs/ARQUITETURA.md`,
+   `CONTRIBUTING.md`, `SECURITY.md`, template de PR e `CODEOWNERS`. **Falta:** o Lucas confirmar as decisões pendentes
+   (front sem framework ou React; Supabase; domínio; quando fechar o repositório).
+
+## Fase 1 — Higiene da conta e do repositório
+
+2. ⬜ **Fluxo com `develop` e proteção das branches** (baixo). Criar a `develop` (padrão), ruleset na `main` e na `develop`
+   (sem push direto, sem force push, sem exclusão; só PR), como no lucasemanuel.com.br. Enquanto o repositório for público,
+   o ruleset é grátis.
+3. ⬜ **Segurança da conta e do repositório** (baixo). 2FA no GitHub, e-mail noreply nos commits, Dependabot, varredura
+   de segredos (secret scanning + push protection) e relato privado de vulnerabilidades.
+
+## Fase 2 — Hospedagem no Cloudflare
+
+4. ⬜ **Cloudflare Pages** (baixo). Projeto `lcs-finance` ligado ao GitHub, produção na `main`, `develop` e previews por PR
+   em `*.lcs-finance.pages.dev`. Despublicar o GitHub Pages depois (ele não serve repositório privado no plano grátis).
+5. ⬜ **Cabeçalhos de segurança** (baixo). `_headers` com CSP (o mesmo do meta de hoje), HSTS curto, `X-Frame-Options`,
+   `nosniff`, `Referrer-Policy`, `Permissions-Policy` e `noindex` fora da produção. Documentos internos (`*.md`, `docs/`)
+   fora da pasta publicada.
+
+## Fase 3 — TypeScript e Node.js
+
+6. ⬜ **Base em TypeScript** (médio). `package.json` com workspaces, Node LTS, TypeScript `strict`, ESLint e Prettier,
+   Vite para o front. Protótipo migrado para `apps/web/` sem mudar o visual nem o comportamento.
+7. ⬜ **Regras de negócio em `packages/core`** (médio). Dinheiro em centavos, mês de referência, fatura por dia de
+   fechamento, parcelas e recorrências, totais por categoria, com testes no Vitest (portando o que o MVP local já tinha).
+8. ⬜ **CI no GitHub Actions** (baixo). Lint, tipos, testes e build em todo PR; o PR só entra com tudo verde.
+
+## Fase 4 — Banco de dados e login
+
+9. ⬜ **Projeto no Supabase e esquema** (médio). Migrações SQL versionadas em `supabase/`, tabelas do modelo da arquitetura
+   com `user_id`, **RLS em todas** e teste automatizado de isolamento entre dois usuários.
+10. ⬜ **Login por convite** (médio). Supabase Auth com cadastro público desligado, tabela `profiles` (papel e status),
+    tela de entrar e sair, sessão no PWA.
+11. ⬜ **Dados no banco** (alto). As telas passam a ler e gravar no Supabase; cache local para abrir offline e sincronizar
+    na volta; importação do JSON exportado pelo protótipo.
+12. ⬜ **Manter o banco acordado e backups** (baixo). Cron Trigger do Cloudflare fazendo uma consulta leve a cada poucos
+    dias (o Supabase grátis pausa após uma semana parado); `pg_dump` criptografado no GitHub Actions para o R2 ou a Oracle,
+    com teste de restauração.
+
+## Fase 5 — IA
+
+13. ⬜ **API de IA com o Gemini grátis** (médio). Function `/api/ia/*` em Hono, interface `IaProvider`, Gemini como primeiro
+    provedor, chave como segredo `GEMINI_API_KEY`, modelo em `GEMINI_MODEL`, limites de tamanho e de pedidos, recusa de
+    outras origens, resposta em texto puro, contagem de uso por dia (`ai_usage`).
+14. ⬜ **Primeiros usos da IA** (médio). Sugerir categoria de um lançamento, resumo do mês em linguagem natural e perguntas
+    sobre os próprios gastos, sempre com dados agregados e mínimos. Aviso de privacidade e consentimento na primeira vez.
+15. ⬜ **Outros provedores e chave própria** (médio). Configuração do provedor por usuário (OpenAI, Anthropic, outros por
+    API), com a chave do usuário guardada criptografada no servidor.
+
+## Fase 6 — Painel administrativo e outros usuários
+
+16. ⬜ **Painel de administração** (médio). Área só para `admin`: convidar, liberar, suspender e remover contas, ver uso
+    (inclusive da IA). A tela Ajustes continua sendo a configuração de cada usuário.
+17. ⬜ **LGPD** (médio). Política de privacidade e termos, exportar os próprios dados e excluir a conta. Obrigatório antes
+    do primeiro usuário de fora.
+18. ⬜ **Repositório privado** (baixo). Fechar depois do item 4. Decidir se vale o GitHub Pro para manter os rulesets
+    (no plano grátis eles não valem em repositório privado).
+19. 🔍 **Domínio próprio** (baixo). `.com.br` no Registro.br com DNS no Cloudflare, ou subdomínio do lucasemanuel.com.br
+    (sem custo). SPF/DMARC de bloqueio se o domínio não enviar e-mail.
+
+## Fase 7 — Venda (futuro)
+
+20. 🔍 **Planos e pagamento** (alto). Planos no perfil, webhook do Mercado Pago ou do Stripe numa Function, período de
+    teste. Só quando houver interessados; nenhum dos dois cobra para ficar parado.
+21. 🔍 **Plano B de infraestrutura** (médio). API em Node (Hono) e/ou Postgres numa VM Always Free da Oracle, se os limites
+    do Cloudflare ou do Supabase apertarem.
+
+## Funcionalidades do app (a qualquer momento, depois da Fase 3)
+
+22. ⬜ **Parcelamentos no cartão** (médio). Compra parcelada gera as parcelas nas faturas seguintes.
+23. ⬜ **Orçamento por categoria** (médio). Meta mensal por categoria com alerta ao passar.
+24. ⬜ **Importar extrato** (alto). OFX/CSV do banco, com a IA sugerindo as categorias (os arquivos nunca vão ao Git).
+25. ⬜ **Metas de economia** (baixo). Objetivo com valor e data, ligado ao Guardado.
+
+## Ordem sugerida
+
+1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12 → 13 → 14 → 16 → 17 → 18. Os itens 15, 19 a 25 entram quando fizer
+sentido.

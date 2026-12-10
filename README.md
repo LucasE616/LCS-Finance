@@ -5,7 +5,7 @@ Protótipo de controle financeiro pessoal em HTML, CSS e JavaScript puros, insta
 **Acesse:** https://lucase616.github.io/LCS-Finance/
 
 Segue a identidade visual do [lucasemanuel.com.br](https://lucasemanuel.com.br): temas escuro e claro (Claro / Escuro / Sistema),
-Verdana, Times New Roman e JetBrains Mono, ícone "le", marcadores ◆ e busca `Ctrl K`.
+Verdana, Times New Roman e JetBrains Mono, marcadores ◆ e busca `Ctrl K`.
 
 ## Telas
 
@@ -40,6 +40,12 @@ python -m http.server 8000
 ```
 
 e abra http://localhost:8000. Ao mudar arquivos, suba `VERSION` em `sw.js` para o app instalado atualizar.
+
+## Próximos passos
+
+O protótipo vai virar um sistema em TypeScript e Node.js, com banco PostgreSQL (Supabase), login e IA (Google Gemini),
+sem custo de infraestrutura. Veja [ROADMAP.md](ROADMAP.md), [docs/ARQUITETURA.md](docs/ARQUITETURA.md) e
+[CONTRIBUTING.md](CONTRIBUTING.md). Para reportar uma falha de segurança: [SECURITY.md](SECURITY.md).
 
 ## Licenças
 
