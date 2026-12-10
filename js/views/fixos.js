@@ -1,21 +1,21 @@
 // Aba "Fixos-Previstos": contas do mês (vencendo no dia 26), com valores previstos para os próximos meses.
 import * as store from "../store.js";
-import { html, icon } from "../ui.js";
-import { money, monthsOfYear } from "../format.js";
+import { html, icon, toast } from "../ui.js";
+import { money, monthsOfYear, currentMonth } from "../format.js";
 import { sheetView, initialYear } from "./sheet.js";
+import { openBillForm } from "./ajustes.js";
 
 const ui = { year: initialYear() };
-const FIXED_CATEGORY = { academia: "saude", cabelo: "saude", dentista: "saude" };
 
 const sheet = sheetView(
   {
     key: "bills",
     valuesKey: "billValues",
     notesKey: "billNotes",
-    noun: "conta",
     forecast: true,
-    payDay: (s) => s.billDay || 26,
-    payCategory: (id) => FIXED_CATEGORY[id] || "moradia",
+    payDay: (bill) => bill.dueDay,
+    payCategory: (bill) => bill.categoryId,
+    editCol: openBillForm,
     payLabel: (name, m) => `${name} ${m.slice(5)}/${m.slice(2, 4)}`,
   },
   ui
@@ -49,9 +49,12 @@ export default {
           <div class="stat"><span class="stat-label">Previsto</span><span class="stat-value">${money(forecast)}</span></div>
           <div class="stat"><span class="stat-label">Média mensal</span><span class="stat-value">${money(monthsWith ? Math.round(paid / monthsWith) : 0)}</span><span class="stat-hint">dos meses pagos</span></div>
         </div>
-        <h2 class="section-title">${ui.year} <small>${s.bills.length} contas · vencimento dia ${s.billDay || 26}</small></h2>
+        <h2 class="section-title">${ui.year} <small>${s.bills.filter((b) => !b.archived).length} contas</small></h2>
         ${table}
-        <p class="field-hint">Toque no nome de uma conta para renomear ou excluir. <button type="button" class="link-btn" data-add-col>Adicionar conta</button></p>
+        <p class="field-hint">Toque no nome de uma conta para editar o cadastro (vencimento, categoria, valor padrão).
+          <button type="button" class="link-btn" data-add-col>Adicionar conta</button> ·
+          <button type="button" class="link-btn" data-fill>Preencher previsões com o valor padrão</button> ·
+          <a class="link-btn" href="#/ajustes/fixos">Gerenciar em Ajustes</a></p>
       </div>`;
   },
   mount(root) {
@@ -61,5 +64,22 @@ export default {
     };
     sheet.bind(root, rerender);
     root.querySelector("[data-add-col-top]").addEventListener("click", () => root.querySelector("[data-add-col]").click());
+    root.querySelector("[data-fill]").addEventListener("click", () => {
+      // Meses a partir do atual, no ano aberto, que ainda não têm valor: recebem o valor padrão como previsão
+      const from = currentMonth();
+      let n = 0;
+      store.commit((st) => {
+        monthsOfYear(ui.year)
+          .filter((m) => m >= from)
+          .forEach((m) =>
+            st.bills.forEach((b) => {
+              if (b.archived || !b.defaultAmount || st.billValues[m]?.[b.id]) return;
+              (st.billValues[m] ??= {})[b.id] = { amount: b.defaultAmount, forecast: true };
+              n++;
+            })
+          );
+      });
+      toast(n ? `${n} ${n === 1 ? "previsão preenchida" : "previsões preenchidas"}.` : "Nada a preencher: cadastre um valor padrão nas contas fixas em Ajustes.");
+    });
   },
 };

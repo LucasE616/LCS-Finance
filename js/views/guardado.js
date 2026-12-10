@@ -9,6 +9,7 @@ export default {
   render() {
     const s = store.get();
     const snaps = store.sortedSnapshots();
+    const accounts = store.visibleCols(s.accounts, (id) => s.snapshots.some((x) => x.values[id] != null));
     const totals = snaps.map((x) => store.snapshotTotal(x));
     const last = totals.at(-1) ?? 0;
     const prev = totals.at(-2);
@@ -23,7 +24,7 @@ export default {
         const isRef = i === refIdx;
         return html`<tr>
           <td><button type="button" class="th-btn" data-snap="${snap.id}" aria-label="Editar registro de ${dateLabel(snap.date)}">${dateLabel(snap.date)}</button></td>
-          ${s.accounts.map((a) => html`<td class="num">${snap.values[a.id] ? moneyPlain(snap.values[a.id]) : "—"}</td>`)}
+          ${accounts.map((a) => html`<td class="num">${snap.values[a.id] ? moneyPlain(snap.values[a.id]) : "—"}</td>`)}
           <td class="num"><strong>${moneyPlain(total)}</strong></td>
           <td>${d == null
             ? html`<span class="muted">Referência inicial</span>`
@@ -42,7 +43,7 @@ export default {
           <p class="paper-lead">Saldo de cada conta e investimento numa data. O maior total vira a referência.</p>
         </div>
         <div class="intro-actions">
-          <button type="button" class="btn" data-accounts>Contas</button>
+          <a class="btn" href="#/ajustes/bancos">Bancos e contas</a>
           <button type="button" class="btn btn-primary" data-new>${icon("plus")}Registrar saldos</button>
         </div>
       </header>
@@ -71,7 +72,7 @@ export default {
           ? html`<div class="table-wrap"><table class="sheet">
               <thead><tr>
                 <th scope="col">Data</th>
-                ${s.accounts.map((a) => html`<th scope="col">${a.name}</th>`)}
+                ${accounts.map((a) => html`<th scope="col">${a.name}</th>`)}
                 <th scope="col">Total</th>
                 <th scope="col" style="text-align:left">Vs. mês anterior</th>
                 <th scope="col" style="text-align:left">OBS</th>
@@ -83,7 +84,6 @@ export default {
   },
   mount(root) {
     root.querySelector("[data-new]").addEventListener("click", () => openSnapshotForm());
-    root.querySelector("[data-accounts]").addEventListener("click", openAccountsForm);
     root.querySelectorAll("[data-snap]").forEach((b) =>
       b.addEventListener("click", () => openSnapshotForm(store.get().snapshots.find((x) => x.id === b.dataset.snap)))
     );
@@ -94,11 +94,14 @@ export default {
 export function openSnapshotForm(snap = null) {
   const s = store.get();
   const base = snap ?? store.sortedSnapshots().at(-1);
+  // Contas arquivadas só aparecem se este registro já tiver saldo nelas
+  const formAccounts = s.accounts.filter((a) => !a.archived || (snap && snap.values[a.id] != null));
   openForm({
     title: snap ? `Registro de ${dateLabel(snap.date)}` : "Registrar saldos",
     body: html`
       ${field("Data", html`<input type="date" name="date" value="${snap?.date ?? todayISO()}" required />`)}
-      <div class="fields-2">${s.accounts.map((a) => field(a.name, moneyInput(`acc-${a.id}`, base?.values[a.id] ?? null)))}</div>
+      <div class="fields-2">${formAccounts.map((a) => field(a.name, moneyInput(`acc-${a.id}`, base?.values[a.id] ?? null)))}</div>
+      ${s.accounts.length ? "" : html`<p class="field-hint" style="margin:0">Cadastre seus bancos e contas em Ajustes.</p>`}
       ${field("OBS", html`<input type="text" name="note" value="${snap?.note ?? ""}" maxlength="200" placeholder="Opcional" />`)}
       ${!snap && base ? html`<p class="field-hint" style="margin:0">Valores copiados do último registro; ajuste o que mudou.</p>` : ""}`,
     submitLabel: snap ? "Salvar" : "Registrar",
@@ -115,7 +118,7 @@ export function openSnapshotForm(snap = null) {
     onSubmit(f) {
       if (!f.date.value) return "Informe a data.";
       const values = {};
-      for (const a of s.accounts) {
+      for (const a of formAccounts) {
         const text = f[`acc-${a.id}`].value.trim();
         if (!text) continue;
         const v = parseMoney(text);
@@ -128,40 +131,6 @@ export function openSnapshotForm(snap = null) {
         else st.snapshots.push({ id: store.uid(), ...data });
       });
       toast(snap ? "Registro salvo." : `Saldos registrados: ${money(Object.values(values).reduce((a, b) => a + b, 0))}.`);
-    },
-  });
-}
-
-// Lista de contas (colunas): renomear, adicionar, remover
-function openAccountsForm() {
-  const s = store.get();
-  openForm({
-    title: "Contas e investimentos",
-    body: html`
-      ${s.accounts.map(
-        (a) => html`<div class="fields-2" style="grid-template-columns:1fr auto;align-items:end">
-          ${field("Nome", html`<input type="text" name="acc-${a.id}" value="${a.name}" maxlength="40" />`)}
-          <label class="check" style="min-height:38px"><input type="checkbox" name="del-${a.id}" /> Remover</label>
-        </div>`
-      )}
-      ${field("Nova conta", html`<input type="text" name="new" maxlength="40" placeholder="Ex.: Poupança" />`)}
-      <p class="field-hint" style="margin:0">Remover uma conta apaga os saldos dela em todos os registros.</p>`,
-    onSubmit(f) {
-      const next = [];
-      for (const a of s.accounts) {
-        if (f[`del-${a.id}`].checked) continue;
-        const name = f[`acc-${a.id}`].value.trim();
-        if (!name) return "Toda conta precisa de um nome.";
-        next.push({ id: a.id, name });
-      }
-      const extra = f.new.value.trim();
-      if (extra) next.push({ id: store.uid(), name: extra });
-      store.commit((st) => {
-        const keep = new Set(next.map((a) => a.id));
-        st.accounts = next;
-        st.snapshots.forEach((x) => Object.keys(x.values).forEach((k) => !keep.has(k) && delete x.values[k]));
-      });
-      toast("Contas atualizadas.");
     },
   });
 }

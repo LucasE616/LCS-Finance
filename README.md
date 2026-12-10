@@ -19,16 +19,17 @@ As seções seguem as abas da planilha de controle:
 | Cartões | Fatura de cada cartão por mês, total, OBS e gráfico |
 | Guardado | Dinheiro Guardado: saldo de cada conta por data, comparação com o anterior e referência (maior valor) |
 | Devedores | Quem deve, quanto, pagamentos parciais, pago ou em aberto |
+| Ajustes | Painel administrativo: categorias, contas fixas (vencimento, categoria, valor padrão), cartões (fechamento, vencimento, limite), bancos e contas, pessoas, preferências e dados |
 
 ## Dados
 
 - Os dados ficam **só no navegador** (localStorage). Nada é enviado a servidor.
-- O app começa **zerado**, só com as categorias e as colunas da planilha (contas fixas, cartões e contas). No rodapé dá para exportar, importar (JSON) ou apagar tudo.
+- O app começa **zerado**, só com as categorias e as colunas da planilha (contas fixas, cartões e contas). Tudo é editável em Ajustes; arquivar esconde um item sem apagar o histórico. No rodapé dá para exportar, importar (JSON) ou apagar tudo.
 - A planilha original não faz parte do repositório (`.gitignore` bloqueia `*.xlsx` e as exportações).
 
 ## Atalhos
 
-`Ctrl K` paleta de comandos · `N` novo lançamento · `R` `L` `F` `C` `G` `D` trocam de seção.
+`Ctrl K` paleta de comandos · `N` novo lançamento · `R` `L` `F` `C` `G` `D` `A` trocam de seção.
 
 ## Rodar localmente
 

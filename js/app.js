@@ -9,8 +9,9 @@ import fixos from "./views/fixos.js";
 import cartoes from "./views/cartoes.js";
 import guardado, { openSnapshotForm } from "./views/guardado.js";
 import devedores, { openDebtForm } from "./views/devedores.js";
+import ajustes, { openCategoryForm, openBillForm, openCardForm, openAccountForm } from "./views/ajustes.js";
 
-const ROUTES = { resumo, lancamentos, fixos, cartoes, guardado, devedores };
+const ROUTES = { resumo, lancamentos, fixos, cartoes, guardado, devedores, ajustes };
 const TITLES = {
   resumo: "Resumo",
   lancamentos: "Lançamentos",
@@ -18,13 +19,14 @@ const TITLES = {
   cartoes: "Cartões",
   guardado: "Dinheiro guardado",
   devedores: "Devedores",
+  ajustes: "Ajustes",
 };
 
 const view = document.getElementById("view");
 let current = null;
 
 function currentRoute() {
-  const name = location.hash.replace(/^#\/?/, "").split("?")[0];
+  const name = location.hash.replace(/^#\/?/, "").split(/[?/]/)[0];
   return ROUTES[name] ? name : "resumo";
 }
 
@@ -33,6 +35,7 @@ function render({ keepScroll = false } = {}) {
   const changed = name !== current;
   current = name;
   const y = window.scrollY;
+  document.body.classList.toggle("hide-values", !!store.get().settings?.hideValues);
   view.innerHTML = ROUTES[name].render().s;
   ROUTES[name].mount?.(view);
   wireCharts(view);
@@ -134,6 +137,11 @@ const COMMANDS = [
   { label: "Nova entrada", group: "Lançar", run: () => openTransactionForm(null, { type: "in" }) },
   { label: "Registrar saldos guardados", group: "Lançar", run: () => openSnapshotForm() },
   { label: "Novo devedor / empréstimo", group: "Lançar", run: () => openDebtForm() },
+  { label: "Nova categoria", group: "Cadastrar", run: () => openCategoryForm() },
+  { label: "Nova conta fixa", group: "Cadastrar", run: () => openBillForm() },
+  { label: "Novo cartão", group: "Cadastrar", run: () => openCardForm() },
+  { label: "Novo banco ou conta", group: "Cadastrar", run: () => openAccountForm() },
+  { label: "Ocultar / mostrar valores", group: "Preferências", run: () => store.commit((s) => (s.settings.hideValues = !s.settings.hideValues)) },
   { label: "Tema claro", group: "Tema", run: () => setTheme("light") },
   { label: "Tema escuro", group: "Tema", run: () => setTheme("dark") },
   { label: "Tema do sistema", group: "Tema", run: () => setTheme("system") },
@@ -205,7 +213,7 @@ if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) {
 }
 
 // --- Atalhos de teclado (como no site: uma letra por seção) --------------
-const KEYS = { r: "resumo", l: "lancamentos", f: "fixos", c: "cartoes", g: "guardado", d: "devedores" };
+const KEYS = { r: "resumo", l: "lancamentos", f: "fixos", c: "cartoes", g: "guardado", d: "devedores", a: "ajustes" };
 document.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();

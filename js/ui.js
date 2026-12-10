@@ -31,6 +31,8 @@ const PATHS = {
   check: "m5 12 5 5L20 7",
   cash: "M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM6 10v4M18 10v4",
   download: "M12 4v11m-5-5 5 5 5-5M5 20h14",
+  up: "m6 15 6-6 6 6",
+  down: "m6 9 6 6 6-6",
 };
 export const icon = (name) => raw(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[name]}"/></svg>`);
 

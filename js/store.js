@@ -5,6 +5,8 @@
 //   Cartões            -> cards + invoices (+ invoiceNotes)
 //   Dinheiro Guardado  -> accounts + snapshots
 //   Devedores          -> people + debts (com pagamentos parciais)
+// Os cadastros (categorias, contas fixas, cartões, bancos e pessoas) e as preferências
+// ficam editáveis na tela Ajustes.
 import { seed } from "./seed.js";
 
 const KEY = "lcs-finance:data";
@@ -21,10 +23,10 @@ export function load() {
     if (raw) {
       const data = JSON.parse(raw);
       // Dados de exemplo da primeira versão do protótipo são descartados
-      if (isValid(data) && !data.example) return (state = data);
+      if (isValid(data) && !data.example) return (state = normalize(data));
     }
   } catch {}
-  state = seed();
+  state = normalize(seed());
   persist();
   return state;
 }
@@ -63,9 +65,51 @@ export function isValid(d) {
 export function replaceAll(data) {
   commit((s) => {
     Object.keys(s).forEach((k) => delete s[k]);
-    Object.assign(s, data);
+    Object.assign(s, normalize(data));
   });
 }
+
+export const ACCOUNT_TYPES = {
+  corrente: "Conta corrente",
+  digital: "Conta digital",
+  poupanca: "Poupança",
+  investimento: "Investimentos",
+  dinheiro: "Dinheiro em espécie",
+  outro: "Outro",
+};
+
+// Completa campos que versões anteriores não tinham, sem perder nada do que já existe
+export function normalize(d) {
+  d.settings ??= {};
+  d.settings.billDay ??= d.billDay ?? 26;
+  d.settings.hideValues ??= false;
+  delete d.billDay;
+  d.billNotes ??= {};
+  d.invoiceNotes ??= {};
+  const fixedCat = { academia: "saude", cabelo: "saude", dentista: "saude" };
+  d.categories.forEach((c) => (c.kind ??= "both"));
+  d.bills.forEach((b) => {
+    b.categoryId ??= fixedCat[b.id] ?? "moradia";
+    b.dueDay ??= d.settings.billDay;
+    b.defaultAmount ??= null;
+    b.archived ??= false;
+  });
+  d.cards.forEach((c) => {
+    c.closingDay ??= null;
+    c.dueDay ??= 10;
+    c.limit ??= null;
+    c.archived ??= false;
+  });
+  const accType = { xp: "investimento", xpi: "investimento", dinheiro: "dinheiro" };
+  d.accounts.forEach((a) => {
+    a.type ??= accType[a.id] ?? "digital";
+    a.archived ??= false;
+  });
+  return d;
+}
+
+// Coluna aparece se está ativa ou se ainda tem algum valor guardado (arquivar não apaga histórico)
+export const visibleCols = (list, hasValue) => list.filter((x) => !x.archived || hasValue(x.id));
 
 export function resetAll() {
   replaceAll(seed());

@@ -1,13 +1,14 @@
 // Grade mês x coluna, igual às abas "Fixos-Previstos" e "Cartões" da planilha:
 // uma linha por mês, uma coluna por conta (ou cartão), TOTAL embaixo, Total e OBS à direita.
 import * as store from "../store.js";
-import { html, raw, icon, field, moneyInput, openForm, confirmDialog, toast } from "../ui.js";
+import { html, raw, icon, field, moneyInput, openForm, toast } from "../ui.js";
 import { money, moneyPlain, parseMoney, monthName, monthLabel, monthsOfYear, currentMonth, yearOf, daysInMonth } from "../format.js";
 
 /**
  * cfg: {
- *   key: "bills" | "cards", valuesKey, notesKey, noun ("conta" | "cartão"), forecast (bool),
- *   payCategory (categoria do lançamento ao marcar como pago), payLabel(colName, monthKey), payDay
+ *   key: "bills" | "cards", valuesKey, notesKey, forecast (bool),
+ *   payCategory(col) e payDay(col): categoria e dia do lançamento ao marcar como pago,
+ *   payLabel(colName, monthKey), editCol(col | null): abre o cadastro (tela Ajustes)
  * }
  */
 export function sheetView(cfg, ui) {
@@ -19,8 +20,8 @@ export function sheetView(cfg, ui) {
 
   function table() {
     const s = store.get();
-    const cols = s[cfg.key];
     const months = monthsOfYear(ui.year);
+    const cols = store.visibleCols(s[cfg.key], (id) => months.some((m) => cellOf(s, m, id)));
     const now = currentMonth();
     const colTotals = cols.map(() => 0);
     let grand = 0;
@@ -43,7 +44,7 @@ export function sheetView(cfg, ui) {
       grand += rowTotal;
       const note = s[cfg.notesKey]?.[m] || "";
       return html`<tr class="${m === now ? "is-current" : ""}">
-        <td>${monthName(m)}${cfg.forecast ? html` <span class="cell-date">${String(Math.min(s.billDay || 26, daysInMonth(m))).padStart(2, "0")}/${m.slice(5)}</span>` : ""}</td>
+        <td>${monthName(m)}${cfg.forecast ? html` <span class="cell-date">${String(Math.min(s.settings.billDay, daysInMonth(m))).padStart(2, "0")}/${m.slice(5)}</span>` : ""}</td>
         ${cells}
         <td class="num"><strong>${any ? moneyPlain(rowTotal) : "—"}</strong></td>
         <td class="note"><button type="button" class="cell-btn note-btn" data-note="${m}" aria-label="OBS de ${monthLabel(m)}">${note || html`<span class="muted">+ obs</span>`}</button></td>
@@ -53,11 +54,12 @@ export function sheetView(cfg, ui) {
     return {
       grand,
       colTotals,
+      cols,
       html: html`<div class="table-wrap">
         <table class="sheet">
           <thead><tr>
             <th scope="col">Mês</th>
-            ${cols.map((c) => html`<th scope="col"><button type="button" class="th-btn" data-col="${c.id}" title="Renomear ou excluir">${c.name}</button></th>`)}
+            ${cols.map((c) => html`<th scope="col"><button type="button" class="th-btn" data-col="${c.id}" title="Editar cadastro">${c.name}${c.archived ? " (arq.)" : ""}</button></th>`)}
             <th scope="col">Total</th>
             <th scope="col" style="text-align:left">OBS</th>
           </tr></thead>
@@ -100,13 +102,13 @@ export function sheetView(cfg, ui) {
                 ? { amount, paid: true }
                 : amount;
           if (pay) {
-            const day = String(Math.min(cfg.payDay(st), daysInMonth(m))).padStart(2, "0");
+            const day = String(Math.min(cfg.payDay(col), daysInMonth(m))).padStart(2, "0");
             st.transactions.unshift({
               id: store.uid(),
               type: "out",
               amount,
               date: `${m}-${day}`,
-              categoryId: cfg.payCategory(colId),
+              categoryId: cfg.payCategory(col),
               description: cfg.payLabel(col.name, m),
               note: "",
             });
@@ -133,36 +135,7 @@ export function sheetView(cfg, ui) {
     });
   }
 
-  function editCol(colId) {
-    const s = store.get();
-    const col = colId ? s[cfg.key].find((c) => c.id === colId) : null;
-    openForm({
-      title: col ? `Editar ${cfg.noun}` : `Nova ${cfg.noun === "cartão" ? "coluna de cartão" : cfg.noun}`,
-      body: field("Nome", html`<input type="text" name="name" value="${col?.name ?? ""}" maxlength="40" required />`),
-      extra: col && {
-        label: raw(`${icon("trash").s} Excluir`),
-        onClick: async (dlg) => {
-          dlg.close();
-          const ok = await confirmDialog(`Excluir a coluna “${col.name}” e todos os valores dela? Os lançamentos já feitos continuam.`);
-          if (!ok) return;
-          store.commit((st) => {
-            st[cfg.key] = st[cfg.key].filter((c) => c.id !== col.id);
-            Object.values(st[cfg.valuesKey]).forEach((row) => delete row[col.id]);
-          });
-          toast("Coluna excluída.");
-        },
-      },
-      onSubmit(f) {
-        const name = f.name.value.trim();
-        if (!name) return "Informe um nome.";
-        if (s[cfg.key].some((c) => c.id !== colId && c.name.toLowerCase() === name.toLowerCase())) return "Já existe uma coluna com esse nome.";
-        store.commit((st) => {
-          if (col) st[cfg.key].find((c) => c.id === col.id).name = name;
-          else st[cfg.key].push({ id: store.uid(), name });
-        });
-      },
-    });
-  }
+  const editCol = (colId) => cfg.editCol(colId ? store.get()[cfg.key].find((c) => c.id === colId) : null);
 
   function bind(root, rerender) {
     root.querySelectorAll("[data-year]").forEach((b) =>
