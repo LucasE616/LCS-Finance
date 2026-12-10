@@ -1,6 +1,6 @@
 # Roadmap
 
-Do protótipo ao sistema multiusuário com IA, **um item por vez**, cada um no seu PR. Esforço: **baixo**, **médio** ou
+Do protótipo ao sistema multiusuário com IA e Open Finance, **um item por vez**, cada um no seu PR. Esforço: **baixo**, **médio** ou
 **alto**. Arquitetura e motivos de cada escolha: [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
 
 Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro item · ⏸ arquivado · 🔍 possibilidade a analisar
@@ -57,6 +57,18 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 15. ⬜ **Outros provedores e chave própria** (médio). Configuração do provedor por usuário (OpenAI, Anthropic, outros por
     API), com a chave do usuário guardada criptografada no servidor.
 
+## Fase 5b — Open Finance
+
+26. ⬜ **Importar extrato OFX/CSV e conciliação** (médio). Base comum para o Open Finance: tabela `bank_transactions`
+    com id externo (sem duplicar), tela de revisão que casa com os lançamentos, sugere categoria e identifica faturas e
+    contas fixas pagas. Grátis para todos os usuários. ↪ incorpora o item 24.
+27. ⬜ **Open Finance pelo Meu Pluggy** (médio). `BankSyncProvider` com o `PluggyProvider`, conexão autorizada no app
+    do banco, credenciais como segredos do Cloudflare, sincronização diária pelo Cron Trigger, aviso de consentimento
+    vencendo (12 meses). Só as contas do próprio Lucas (até 5 conexões, plano gratuito para uso pessoal).
+28. ⬜ **Saldos automáticos no Guardado** (baixo). Os saldos das contas conectadas viram uma posição no Guardado.
+29. 🔍 **Open Finance para outros usuários** (alto). Plano pago de agregador (Pluggy, Belvo ou outro), só com a venda
+    (Fase 7) e com o custo coberto pelo plano do usuário.
+
 ## Fase 6 — Painel administrativo e outros usuários
 
 16. ⬜ **Painel de administração** (médio). Área só para `admin`: convidar, liberar, suspender e remover contas, ver uso
@@ -79,10 +91,10 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 
 22. ⬜ **Parcelamentos no cartão** (médio). Compra parcelada gera as parcelas nas faturas seguintes.
 23. ⬜ **Orçamento por categoria** (médio). Meta mensal por categoria com alerta ao passar.
-24. ⬜ **Importar extrato** (alto). OFX/CSV do banco, com a IA sugerindo as categorias (os arquivos nunca vão ao Git).
+24. ↪ **Importar extrato**. Incorporado ao item 26.
 25. ⬜ **Metas de economia** (baixo). Objetivo com valor e data, ligado ao Guardado.
 
 ## Ordem sugerida
 
-1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12 → 13 → 14 → 16 → 17 → 18. Os itens 15, 19 a 25 entram quando fizer
-sentido.
+1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12 → 13 → 14 → 26 → 27 → 28 → 16 → 17 → 18. Os itens 15, 19 a 23,
+25 e 29 entram quando fizer sentido.

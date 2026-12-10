@@ -43,7 +43,7 @@ e abra http://localhost:8000. Ao mudar arquivos, suba `VERSION` em `sw.js` para 
 
 ## Próximos passos
 
-O protótipo vai virar um sistema em TypeScript e Node.js, com banco PostgreSQL (Supabase), login e IA (Google Gemini),
+O protótipo vai virar um sistema em TypeScript e Node.js, com banco PostgreSQL (Supabase), login, IA (Google Gemini) e Open Finance,
 sem custo de infraestrutura. Veja [ROADMAP.md](ROADMAP.md), [docs/ARQUITETURA.md](docs/ARQUITETURA.md) e
 [CONTRIBUTING.md](CONTRIBUTING.md). Para reportar uma falha de segurança: [SECURITY.md](SECURITY.md).
 

@@ -34,8 +34,9 @@ Status das decisões: ✅ decidido · 🟡 recomendado, falta o Lucas confirmar 
  (TypeScript, offline)  │  Pages Functions /api/* (TypeScript + Hono)                                  │
         │               │    ├─ /api/ia/*      → provedor de IA (Gemini primeiro; chave só aqui)       │
         │  HTTPS        │    ├─ /api/admin/*   → convites e acessos (usa a service key do Supabase)    │
-        ├──────────────►│    └─ (futuro) webhooks de pagamento                                         │
-        │               │  Cron Trigger: mantém o Supabase acordado                                    │
+        ├──────────────►│    ├─ /api/bancos/*  → Open Finance via agregador (Pluggy; chave só aqui)    │
+        │               │    └─ (futuro) webhooks de pagamento                                         │
+        │               │  Cron Trigger: mantém o Supabase acordado e sincroniza os bancos 1x/dia      │
         │               └───────────────────────────────────────────────────────────────────────────────┘
         │  supabase-js (chave pública + sessão do usuário)
         ▼
@@ -124,6 +125,36 @@ transações, `numeric`/inteiros para dinheiro e **Row Level Security** para sep
 - Os limites do plano grátis (pedidos por minuto e por dia) variam por modelo: o app mostra uma mensagem clara quando
   o limite acaba, sem travar o resto.
 
+### Open Finance — 🟡 possível, com o Meu Pluggy para uso pessoal
+
+Pesquisa de 09/12/2026. **Confirme os termos e limites no site da Pluggy antes de implementar.**
+
+- **Acesso direto não é viável:** para receber dados do Open Finance Brasil é preciso ser instituição autorizada pelo
+  Banco Central (receptora de dados), com capital mínimo e exigências regulatórias. Um projeto pessoal usa um
+  **agregador** (Pluggy, Belvo e outros), que já é participante ou parceiro autorizado.
+- **Custo zero só para os dados do próprio Lucas:** o **Meu Pluggy** (meu.pluggy.ai) é gratuito para uso pessoal, com API,
+  até **5 conexões** do **mesmo titular**. Atualiza os bancos **uma vez por dia** (sem forçar), e o consentimento do Open
+  Finance vale **12 meses** (depois, renovar no próprio Meu Pluggy). Uso comercial e contas de terceiros exigem plano pago.
+- **Para outros usuários ou venda:** plano pago de agregador. Os preços não são públicos na maioria dos casos; fontes
+  secundárias falam em algumas centenas a alguns milhares de reais por mês. Por isso fica fora do custo zero e só entra
+  junto com a venda (Fase 7), pago pela receita.
+- **Alternativa grátis para todos:** importar o extrato em **OFX ou CSV** que o próprio banco gera (item 24 do roadmap).
+  Mesmo fluxo de revisão e categorização, sem agregador.
+
+**Como entra no sistema:**
+
+- Interface `BankSyncProvider` na API (como a da IA): `PluggyProvider` primeiro, `OfxImportProvider` como plano grátis
+  universal, espaço para outro agregador.
+- A conexão com o banco é autorizada **no site ou app do próprio banco** (fluxo do Open Finance). O LCS Finance **nunca
+  pede nem guarda senha de banco**; guarda só o identificador da conexão (`item id`) do agregador.
+- Credenciais do agregador (`PLUGGY_CLIENT_ID`, `PLUGGY_CLIENT_SECRET`) só como segredos do Cloudflare.
+- O Cron Trigger busca as novidades uma vez por dia e grava em `bank_transactions` (dados brutos, com o id externo para
+  não duplicar). O usuário **revisa** antes de virar lançamento: casa com o que já foi lançado à mão, sugere categoria
+  (regras próprias primeiro; IA só com consentimento) e identifica faturas de cartão e contas fixas pagas.
+- Saldos das contas podem alimentar o Guardado automaticamente.
+- **Dados bancários brutos nunca vão para a IA no plano grátis do Gemini:** só descrição curta e valor, quando o usuário
+  pedir sugestão de categoria, ou nada (regras locais).
+
 ### Backups — 🟡 GitHub Actions + armazenamento grátis
 
 - Um workflow agendado (diário ou semanal) roda `pg_dump`, **criptografa** o arquivo (chave fora do repositório) e envia
@@ -153,6 +184,8 @@ transações, `numeric`/inteiros para dinheiro e **Row Level Security** para sep
 | Cloudflare Pages, Functions, Cron, R2 (até 10 GB) | R$ 0 |
 | Supabase (plano Free) | R$ 0 |
 | Gemini API (plano gratuito) | R$ 0 |
+| Open Finance pelo Meu Pluggy (só contas do próprio Lucas, até 5 conexões) | R$ 0 |
+| Open Finance para outros usuários (agregador pago) | Só na fase de venda; preço sob consulta |
 | GitHub (repositório privado, Actions dentro da cota) | R$ 0 |
 | Oracle Always Free (se usar) | R$ 0 (pede cartão só para verificar) |
 | Domínio `.com.br` (opcional) | ~R$ 40/ano |
@@ -200,6 +233,8 @@ Dinheiro sempre em **centavos (inteiro)**; datas em `date`; todo registro com `u
 | `snapshots` + `snapshot_values` | Guardado |
 | `people`, `debts`, `debt_payments` | Devedores |
 | `ai_usage` (contagem por usuário e dia) | Limite de uso da IA |
+| `bank_connections` (agregador, id da conexão, conta ligada, validade do consentimento) | Open Finance |
+| `bank_transactions` (dados brutos com id externo, status: novo, conciliado, ignorado) | Open Finance e importação OFX/CSV |
 
 O JSON exportado pelo protótipo (rodapé → Exportar) será importável na primeira versão com banco.
 
@@ -226,6 +261,8 @@ Específico do LCS Finance:
 - Validação de entrada nas Functions (tamanho, tipos, esquema) e limite de pedidos (memória da instância + regra de
   rate limiting do Cloudflare).
 - Dependabot e varredura de segredos do GitHub ligados.
+- **Open Finance:** nenhuma senha de banco no sistema; credenciais do agregador só no servidor; consentimento visível e
+  revogável pelo usuário (desligar a conexão apaga o `item id` no agregador); dados brutos com RLS como o resto.
 - **Dados reais nunca no repositório:** a planilha pessoal, exportações JSON e dumps ficam fora (`.gitignore`). Dados de
   exemplo, quando existirem, são fictícios.
 - LGPD antes do primeiro usuário externo: política de privacidade, termos, exportar e excluir a conta.
@@ -239,3 +276,4 @@ Específico do LCS Finance:
 3. Nome e momento do domínio (ou subdomínio do lucasemanuel.com.br).
 4. Quando fechar o repositório (depois de migrar para o Cloudflare Pages) e se vale o GitHub Pro para manter as
    regras de branch.
+5. Open Finance: confirmar o **Meu Pluggy** para as próprias contas (e quais bancos conectar, até 5).

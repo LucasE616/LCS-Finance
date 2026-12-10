@@ -37,6 +37,8 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
 - Front-end PWA com Vite; API em **Cloudflare Pages Functions** com **Hono** (portável para Node numa VM da Oracle).
 - **Supabase**: PostgreSQL com RLS em todas as tabelas + Auth (só por convite).
 - **IA** por uma interface de provedor; o primeiro é o **Google Gemini** no plano gratuito (Google AI Studio).
+- **Open Finance** por agregador: **Meu Pluggy** (grátis, uso pessoal, só as contas do Lucas); para outros usuários,
+  agregador pago na fase de venda. Importação OFX/CSV como alternativa grátis. Nunca pedir nem guardar senha de banco.
 - Backups com `pg_dump` agendado no GitHub Actions para o R2 (Cloudflare) ou o Object Storage (Oracle).
 - O MVP em FastAPI + React da pasta local `D:\00-LCS\Code-12345\finance` **não continua**: é só referência das regras.
 
@@ -113,6 +115,7 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
   Neon ou Postgres na Oracle; domínio; quando fechar o repositório.
 - Ícone do app: o Lucas vai trocar depois.
 - IA: o Lucas cria a chave no Google AI Studio quando chegar o item de IA.
+- Open Finance: o Lucas cria a conta no Meu Pluggy e escolhe os bancos (até 5) quando chegar o item 27.
 
 ## Histórico resumido
 
@@ -121,4 +124,5 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
    PWA e identidade do lucasemanuel.com.br (`64ca50f`).
 3. Nome "LCS Finance", dados zerados, logo ⌘ e ícone "LF" (`5488717`, `8258525`).
 4. Tela Ajustes: painel de cadastros (categorias, contas fixas, cartões, bancos, pessoas), preferências e dados (`a72b889`).
-5. 09/12/2026: arquitetura alvo, roadmap e documentação do projeto (este arquivo).
+5. 09/12/2026: arquitetura alvo, roadmap e documentação do projeto (este arquivo); no mesmo dia, Open Finance pelo
+   Meu Pluggy (Fase 5b do roadmap).
