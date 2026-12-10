@@ -1,6 +1,6 @@
 # Roadmap
 
-Do protótipo ao sistema multiusuário com IA e Open Finance, **um item por vez**, cada um no seu PR. Esforço: **baixo**, **médio** ou
+Do protótipo ao sistema multiusuário, com perfis (PF e PJ), IA e Open Finance, **um item por vez**, cada um no seu PR. Esforço: **baixo**, **médio** ou
 **alto**. Arquitetura e motivos de cada escolha: [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
 
 Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro item · ⏸ arquivado · 🔍 possibilidade a analisar
@@ -38,8 +38,9 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 ## Fase 4 — Banco de dados e login
 
 9. ⬜ **Projeto no Supabase e esquema** (médio). Migrações SQL versionadas em `supabase/`, tabelas do modelo da arquitetura
-   com `user_id`, **RLS em todas** e teste automatizado de isolamento entre dois usuários.
-10. ⬜ **Login por convite** (médio). Supabase Auth com cadastro público desligado, tabela `profiles` (papel e status),
+   já com **perfis** (`spaces`, `space_members` e `space_id` em todos os dados), **RLS em todas** e testes de acesso
+   cruzado entre logins e papéis.
+10. ⬜ **Login por convite** (médio). Supabase Auth com cadastro público desligado, tabela `app_users` (papel e status),
     tela de entrar e sair, sessão no PWA.
 11. ⬜ **Dados no banco** (alto). As telas passam a ler e gravar no Supabase; cache local para abrir offline e sincronizar
     na volta; importação do JSON exportado pelo protótipo.
@@ -57,6 +58,18 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 15. ⬜ **Outros provedores e chave própria** (médio). Configuração do provedor por usuário (OpenAI, Anthropic, outros por
     API), com a chave do usuário guardada criptografada no servidor.
 
+## Fase 4b — Perfis
+
+30. ⬜ **Vários perfis por login** (médio). Criar, renomear, arquivar e trocar de perfil no cabeçalho e na paleta; cada
+    perfil com os próprios cadastros e dados. Perfil gerenciado para controlar a conta de alguém sem login. Ver
+    "Perfis" na arquitetura.
+31. ⬜ **Compartilhar perfil** (médio). Convidar outro login como `editor` ou `leitor`, remover membro, transferir o
+    perfil para outro dono.
+32. ⬜ **Perfil PJ** (médio). Tipo `pj` com CNPJ opcional, categorias iniciais de empresa (impostos, fornecedores,
+    pró-labore, serviços) e transferências entre perfis (pró-labore, distribuição de lucros, reembolso).
+33. ⬜ **Visão consolidada e etiquetas** (baixo a médio). Resumo somando os perfis escolhidos, sem contar transferências
+    entre eles; etiquetas nos lançamentos para separar gastos dentro do mesmo perfil.
+
 ## Fase 5b — Open Finance
 
 26. ⬜ **Importar extrato OFX/CSV e conciliação** (médio). Base comum para o Open Finance: tabela `bank_transactions`
@@ -65,6 +78,9 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 27. ⬜ **Open Finance pelo Meu Pluggy** (médio). `BankSyncProvider` com o `PluggyProvider`, conexão autorizada no app
     do banco, credenciais como segredos do Cloudflare, sincronização diária pelo Cron Trigger, aviso de consentimento
     vencendo (12 meses). Só as contas do próprio Lucas (até 5 conexões, plano gratuito para uso pessoal).
+34. ⬜ **Bancos PJ** (médio). Contas de empresa ligadas ao perfil `pj`: pela Pluggy, se o Meu Pluggy aceitar CNPJ
+    (confirmar com o suporte); senão, pela API própria do banco (ex.: Inter Empresas, com certificado mTLS) como mais
+    um `BankSyncProvider`, ou por OFX/CSV (item 26).
 28. ⬜ **Saldos automáticos no Guardado** (baixo). Os saldos das contas conectadas viram uma posição no Guardado.
 29. 🔍 **Open Finance para outros usuários** (alto). Plano pago de agregador (Pluggy, Belvo ou outro), só com a venda
     (Fase 7) e com o custo coberto pelo plano do usuário.
@@ -96,5 +112,5 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 
 ## Ordem sugerida
 
-1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12 → 13 → 14 → 26 → 27 → 28 → 16 → 17 → 18. Os itens 15, 19 a 23,
-25 e 29 entram quando fizer sentido.
+1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 30 → 12 → 13 → 14 → 26 → 27 → 28 → 32 → 34 → 31 → 33 → 16 → 17 → 18.
+Os itens 15, 19 a 23, 25 e 29 entram quando fizer sentido.

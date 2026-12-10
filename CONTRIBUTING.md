@@ -56,7 +56,7 @@ ser `npm install`, `npm run dev` e `npm test`.
   atualizar o CSP no mesmo PR; o console não pode mostrar `Refused to`.
 - **HTML seguro:** texto do usuário ou da IA só com escape (`html` template) ou `textContent`.
 - **Dinheiro em centavos** e testes para qualquer regra de cálculo.
-- **Banco (a partir da Fase 4):** toda tabela nova com `user_id` e RLS, e o teste de isolamento passando.
+- **Banco (a partir da Fase 4):** toda tabela de dados com `space_id` (perfil) e RLS por participação, e os testes de acesso cruzado passando.
 - **Acessibilidade e temas:** teclado, `aria-*` e `prefers-reduced-motion` funcionando; testar no claro e no escuro, no
   computador e no celular.
 - **Roadmap:** o PR que conclui um item atualiza o status no `ROADMAP.md` (e no `CLAUDE.md`, se mudar uma regra).

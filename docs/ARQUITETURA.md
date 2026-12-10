@@ -18,8 +18,9 @@ Status das decisões: ✅ decidido · 🟡 recomendado, falta o Lucas confirmar 
    (opcional; até lá, o endereço `*.pages.dev` é grátis).
 2. **Mesmas regras de segurança e de processo do lucasemanuel.com.br** (ver [Segurança](#segurança) e
    [CONTRIBUTING.md](../CONTRIBUTING.md)).
-3. **Multiusuário desde o banco**, mesmo enquanto só o Lucas usa: cada linha tem dono, e o banco recusa acesso
-   de outra conta (RLS). Liberar para outras pessoas depois não exige refazer o modelo.
+3. **Multiusuário e multiperfil desde o banco**, mesmo enquanto só o Lucas usa: cada registro pertence a um **perfil**
+   (espaço financeiro), cada login acessa só os perfis de que é membro, e o banco recusa o resto (RLS). Liberar para
+   outras pessoas, separar gastos ou cuidar da conta de alguém depois não exige refazer o modelo.
 4. **Portável:** o código da API não fica preso a um provedor. Se um plano gratuito acabar ou apertar, a troca é de
    hospedagem, não de código.
 5. **Um passo por vez:** cada item do [ROADMAP.md](../ROADMAP.md) vira um PR próprio.
@@ -40,7 +41,7 @@ Status das decisões: ✅ decidido · 🟡 recomendado, falta o Lucas confirmar 
         │               └───────────────────────────────────────────────────────────────────────────────┘
         │  supabase-js (chave pública + sessão do usuário)
         ▼
- Supabase (grátis): Auth + PostgreSQL com RLS (cada linha só para o dono)
+ Supabase (grátis): Auth + PostgreSQL com RLS (cada linha só para os membros do perfil)
         ▲
         │  pg_dump agendado, criptografado
  GitHub Actions (cron) ──► Cloudflare R2 ou Oracle Object Storage (backups)
@@ -101,11 +102,42 @@ transações, `numeric`/inteiros para dinheiro e **Row Level Security** para sep
 ### Login e acesso de outras pessoas — 🟡 Supabase Auth
 
 - E-mail e senha ou link mágico; **cadastro público desligado**: só entra quem for convidado.
-- Tabela `profiles` com `role` (`admin` ou `user`) e `status` (`ativo`, `suspenso`, e no futuro o plano).
+- Tabela `app_users` com `role` (`admin` ou `user`) e `status` (`ativo`, `suspenso`, e no futuro o plano). O "perfil"
+  que aparece na interface é outra coisa: o espaço financeiro (ver Perfis, abaixo).
 - O **painel administrativo** (evolução da tela Ajustes) usa a rota `/api/admin/*`, a única com a chave de serviço do
   Supabase, para convidar, liberar e suspender contas.
-- Venda (futuro): webhook do Mercado Pago ou Stripe chega numa Function, que atualiza o plano do perfil. Só quando
+- Venda (futuro): webhook do Mercado Pago ou Stripe chega numa Function, que atualiza o plano do login (`app_users`). Só quando
   houver venda; nenhum dos dois cobra para ficar parado.
+
+### Perfis (espaços financeiros) — 🟡 recomendado, decidir antes do item 9
+
+Pedido em 09/12/2026: separar gastos de alguma maneira e permitir que o mesmo login controle a conta de outra pessoa.
+A resposta é separar **login** (quem entra) de **perfil** (o conjunto de dados financeiros).
+
+- **Perfil** (`spaces`): nome, tipo (`pf` pessoal, `pj` empresa, `compartilhado`), documento opcional (CPF/CNPJ, só para
+  identificar e casar com o banco), moeda, preferências. Categorias, contas, cartões, contas fixas, lançamentos,
+  Guardado, Devedores e conexões bancárias pertencem a um perfil.
+- **Membros** (`space_members`): ligam logins a perfis com um papel:
+  | Papel | Pode |
+  |---|---|
+  | `dono` | tudo, inclusive convidar, remover membros, transferir ou excluir o perfil |
+  | `editor` | lançar, editar e cadastrar |
+  | `leitor` | só ver (por exemplo, o contador ou o cônjuge) |
+- **Casos de uso cobertos:**
+  - *Separar gastos:* um login com vários perfis (Pessoal, Casa, Empresa/MEI) e troca rápida no cabeçalho (e na paleta
+    `Ctrl K`). Para uma separação leve dentro do mesmo perfil, **etiquetas** (`tags`) nos lançamentos.
+  - *Controlar a conta de outra pessoa sem login dela* (pais, filhos): **perfil gerenciado**, criado pelo próprio login.
+    Se a pessoa ganhar login depois, ela é convidada e o perfil pode ser transferido para ela.
+  - *Conta de outra pessoa com login dela:* ela convida o Lucas como `editor` ou `leitor` do perfil.
+  - *Casal ou família:* perfil `compartilhado` com dois ou mais `editor`.
+- **Visão consolidada:** um resumo somando os perfis escolhidos (ex.: Pessoal + Casa), só leitura.
+- **Transferências entre perfis** (pró-labore, distribuição de lucros, reembolso): dois lançamentos ligados, saída num
+  perfil e entrada no outro, que não contam como gasto ou receita no consolidado.
+- **RLS:** em todas as tabelas de dados, `space_id in (perfis de que auth.uid() é membro)`, e escrita só para `dono` e
+  `editor`. Uma função `is_member(space_id, papel_minimo)` concentra a regra, com testes de acesso cruzado.
+- **Venda (futuro):** o plano é do login (`app_users`) e limita quantos perfis ele pode ter e se pode ter perfil `pj`.
+- **No protótipo de hoje** (`localStorage`), perfis poderiam virar chaves separadas por perfil; fica opcional, porque o
+  modelo de verdade nasce com o banco.
 
 ### IA — ✅ provedor plugável, começando pelo Gemini grátis
 
@@ -152,6 +184,21 @@ Pesquisa de 09/12/2026. **Confirme os termos e limites no site da Pluggy antes d
   não duplicar). O usuário **revisa** antes de virar lançamento: casa com o que já foi lançado à mão, sugere categoria
   (regras próprias primeiro; IA só com consentimento) e identifica faturas de cartão e contas fixas pagas.
 - Saldos das contas podem alimentar o Guardado automaticamente.
+- Cada conexão bancária pertence a um **perfil**: a conta PJ vai para o perfil `pj`, a pessoal para o `pf`.
+
+**Bancos PJ (contas de empresa):**
+
+- O Open Finance também cobre contas PJ, e a Pluggy tem conectores PJ (Inter Empresas, Banco do Brasil Empresas, Sicoob,
+  Santander e outros). A autorização pede o usuário **master ou administrador** da empresa no banco, e alguns bancos
+  exigem passos extras (QR code, computador já autorizado).
+- **Não está confirmado se o Meu Pluggy grátis aceita conta com CNPJ** (ele exige contas do mesmo titular e proíbe uso
+  comercial). Perguntar ao suporte da Pluggy antes do item 27. Se não aceitar, as opções sem custo para PJ são:
+  1. **API própria do banco.** Exemplo: o **Inter Empresas** oferece API para contas PJ (extrato e saldo), criada no
+     internet banking, com certificado **mTLS** e OAuth; o certificado vence em 1 ano. Confirmar no portal do Inter se
+     há tarifa. Na arquitetura, vira mais um `BankSyncProvider` (`InterPjProvider`). O certificado fica como segredo;
+     conferir se as Pages Functions aceitam certificado mTLS de cliente (senão, um Worker separado ou a VM da Oracle).
+  2. **OFX/CSV** exportado pelo internet banking PJ (item 26).
+- Para vender a outros usuários PJ, vale o mesmo do PF: agregador pago (item 29).
 - **Dados bancários brutos nunca vão para a IA no plano grátis do Gemini:** só descrição curta e valor, quando o usuário
   pedir sugestão de categoria, ou nada (regras locais).
 
@@ -217,12 +264,16 @@ Workspaces do npm (sem ferramenta extra). Até a migração (item 6 do roadmap),
 
 ## Modelo de dados (rascunho)
 
-Dinheiro sempre em **centavos (inteiro)**; datas em `date`; todo registro com `user_id` (dono) e RLS
-`user_id = auth.uid()`.
+Dinheiro sempre em **centavos (inteiro)**; datas em `date`; todo registro de dados com `space_id` (perfil) e RLS
+pela participação do login no perfil (`is_member`).
 
 | Tabela | Vem de |
 |---|---|
-| `profiles` (papel, status, preferências) | Ajustes → Preferências |
+| `app_users` (papel no sistema, status, plano) | Login e painel administrativo |
+| `spaces` (perfil: nome, tipo PF/PJ/compartilhado, documento opcional, preferências) | Troca de perfil e Ajustes → Preferências |
+| `space_members` (login, perfil, papel: dono, editor, leitor) | Compartilhar perfil |
+| `tags` e `transaction_tags` | Separação leve dentro do perfil |
+| `transfers` (liga a saída de um perfil à entrada em outro) | Transferências entre perfis |
 | `categories` | Ajustes → Categorias |
 | `accounts` (bancos e contas, tipo) | Ajustes → Bancos e contas / Guardado |
 | `cards` (fechamento, vencimento, limite) | Ajustes → Cartões |
@@ -255,7 +306,8 @@ Herdado do lucasemanuel.com.br (CLAUDE.md, CONTRIBUTING.md e `_headers` de lá):
 
 Específico do LCS Finance:
 
-- **RLS ligado em todas as tabelas**, com teste automatizado que tenta ler dado de outro usuário e precisa falhar.
+- **RLS ligado em todas as tabelas**, com testes automatizados de acesso cruzado: login sem participação não lê,
+  `leitor` não grava, `editor` não convida nem exclui o perfil.
 - A **chave de serviço do Supabase** só existe nas Functions; o front-end usa apenas a chave pública (anon), que sozinha
   não lê nada sem sessão.
 - Validação de entrada nas Functions (tamanho, tipos, esquema) e limite de pedidos (memória da instância + regra de
@@ -276,4 +328,7 @@ Específico do LCS Finance:
 3. Nome e momento do domínio (ou subdomínio do lucasemanuel.com.br).
 4. Quando fechar o repositório (depois de migrar para o Cloudflare Pages) e se vale o GitHub Pro para manter as
    regras de branch.
-5. Open Finance: confirmar o **Meu Pluggy** para as próprias contas (e quais bancos conectar, até 5).
+5. Open Finance: confirmar o **Meu Pluggy** para as próprias contas (e quais bancos conectar, até 5) e perguntar à
+   Pluggy se o plano grátis aceita conta PJ.
+6. Perfis: confirmar o modelo login × perfil × papel (dono, editor, leitor) **antes do item 9**, porque ele define o
+   esquema do banco.

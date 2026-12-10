@@ -36,6 +36,9 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
   testes e scripts.
 - Front-end PWA com Vite; API em **Cloudflare Pages Functions** com **Hono** (portável para Node numa VM da Oracle).
 - **Supabase**: PostgreSQL com RLS em todas as tabelas + Auth (só por convite).
+- **Perfis:** login ≠ perfil. Todo dado pertence a um perfil (`spaces`: PF, PJ ou compartilhado); logins entram nos
+  perfis por `space_members` com papel `dono`, `editor` ou `leitor`. Serve para separar gastos, perfil PJ e cuidar da
+  conta de outra pessoa.
 - **IA** por uma interface de provedor; o primeiro é o **Google Gemini** no plano gratuito (Google AI Studio).
 - **Open Finance** por agregador: **Meu Pluggy** (grátis, uso pessoal, só as contas do Lucas); para outros usuários,
   agregador pago na fase de venda. Importação OFX/CSV como alternativa grátis. Nunca pedir nem guardar senha de banco.
@@ -115,7 +118,9 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
   Neon ou Postgres na Oracle; domínio; quando fechar o repositório.
 - Ícone do app: o Lucas vai trocar depois.
 - IA: o Lucas cria a chave no Google AI Studio quando chegar o item de IA.
-- Open Finance: o Lucas cria a conta no Meu Pluggy e escolhe os bancos (até 5) quando chegar o item 27.
+- Open Finance: o Lucas cria a conta no Meu Pluggy e escolhe os bancos (até 5) quando chegar o item 27; perguntar à
+  Pluggy se o plano grátis aceita conta PJ (item 34).
+- Perfis: confirmar o modelo login × perfil × papel antes do item 9 (define o esquema do banco).
 
 ## Histórico resumido
 
@@ -125,4 +130,4 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
 3. Nome "LCS Finance", dados zerados, logo ⌘ e ícone "LF" (`5488717`, `8258525`).
 4. Tela Ajustes: painel de cadastros (categorias, contas fixas, cartões, bancos, pessoas), preferências e dados (`a72b889`).
 5. 09/12/2026: arquitetura alvo, roadmap e documentação do projeto (este arquivo); no mesmo dia, Open Finance pelo
-   Meu Pluggy (Fase 5b do roadmap).
+   Meu Pluggy (Fase 5b do roadmap), perfis PF/PJ com compartilhamento (Fase 4b) e bancos PJ (item 34).
