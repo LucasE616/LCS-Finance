@@ -1,0 +1,12 @@
+# Planilhas e exportações com dados reais nunca vão para o GitHub
+*.xlsx
+*.xlsm
+*.xls
+*.ods
+*.csv
+lcs-finance-*.json
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

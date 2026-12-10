@@ -1,1 +1,45 @@
 # LCS-Finance
+
+Protótipo de controle financeiro pessoal em HTML, CSS e JavaScript puros, instalável como app (PWA).
+
+**Acesse:** https://lucase616.github.io/LCS-Finance/
+
+Segue a identidade visual do [lucasemanuel.com.br](https://lucasemanuel.com.br): temas escuro e claro (Claro / Escuro / Sistema),
+Verdana, Times New Roman e JetBrains Mono, ícone "le", marcadores ◆ e busca `Ctrl K`.
+
+## Telas
+
+As seções seguem as abas da planilha de controle:
+
+| Tela | O que faz |
+| --- | --- |
+| Resumo | Entradas, saídas e saldo do mês, gráfico dos últimos 12 meses, gastos por categoria |
+| Lançamentos | Entradas e Saídas: data, valor, categoria, descrição e OBS, com filtros e busca |
+| Fixos | Fixos-Previstos: contas do mês (vencimento dia 26), valores previstos, TOTAL e OBS |
+| Cartões | Fatura de cada cartão por mês, total, OBS e gráfico |
+| Guardado | Dinheiro Guardado: saldo de cada conta por data, comparação com o anterior e referência (maior valor) |
+| Devedores | Quem deve, quanto, pagamentos parciais, pago ou em aberto |
+
+## Dados
+
+- Os dados ficam **só no navegador** (localStorage). Nada é enviado a servidor.
+- O app abre com **dados de exemplo fictícios**. No Resumo dá para "Começar do zero"; no rodapé, exportar, importar (JSON) ou restaurar o exemplo.
+- A planilha original não faz parte do repositório (`.gitignore` bloqueia `*.xlsx` e as exportações).
+
+## Atalhos
+
+`Ctrl K` paleta de comandos · `N` novo lançamento · `R` `L` `F` `C` `G` `D` trocam de seção.
+
+## Rodar localmente
+
+Qualquer servidor estático serve, por exemplo:
+
+```sh
+python -m http.server 8000
+```
+
+e abra http://localhost:8000. Ao mudar arquivos, suba `VERSION` em `sw.js` para o app instalado atualizar.
+
+## Licenças
+
+Código sob MIT (ver `LICENSE`). Fonte JetBrains Mono sob SIL OFL 1.1 (`fonts/jetbrains-mono-OFL.txt`).

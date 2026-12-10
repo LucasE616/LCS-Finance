@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "LCS Finance — Controle financeiro",
+  "short_name": "LCS Finance",
+  "description": "Controle financeiro pessoal: entradas e saídas, fixos, cartões, dinheiro guardado e devedores.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./#/resumo",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#08070b",
+  "theme_color": "#08070b",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Lançamentos", "url": "./#/lancamentos", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Cartões", "url": "./#/cartoes", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Devedores", "url": "./#/devedores", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
