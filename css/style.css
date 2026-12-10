@@ -152,7 +152,22 @@ textarea:focus-visible,
   white-space: nowrap;
 }
 
-.logo-accent { color: var(--accent); }
+/* Selo: quadrado de cantos arredondados com o ⌘ na cor de destaque (o mesmo do ícone do app) */
+.logo { display: inline-flex; align-items: center; gap: 0.6rem; }
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-2);
+  transition: border-color 0.15s;
+}
+.logo-mark svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.logo:hover .logo-mark { border-color: var(--accent); }
+.logo-dia { margin: 0 0.45rem; color: var(--accent); font-size: 0.55em; vertical-align: 0.25em; }
 
 .nav { display: flex; gap: 0.15rem; justify-self: end; }
 
