@@ -39,7 +39,8 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
 - **TypeScript** (`strict`) em tudo; JavaScript só onde for obrigatório. **Node.js LTS** para desenvolvimento, build,
   testes e scripts.
 - Front-end PWA em **Preact** com Vite (decidido em 10/12/2026), Signals, TanStack Query, Dexie (offline) e Zod; API em **Cloudflare Pages Functions** com **Hono** (portável para Node numa VM da Oracle).
-- **Supabase**: PostgreSQL com RLS em todas as tabelas + Auth (só por convite).
+- **Supabase**: PostgreSQL com RLS em todas as tabelas + Auth (só por convite), com **Cloudflare Turnstile** no login
+  (item 10; o reCAPTCHA foi descartado porque o Supabase Auth não o aceita).
 - **Perfis:** login ≠ perfil. Todo dado pertence a um perfil (`spaces`: PF, PJ ou compartilhado); logins entram nos
   perfis por `space_members` com papel `dono`, `editor` ou `leitor`. Serve para separar gastos, perfil PJ e cuidar da
   conta de outra pessoa.

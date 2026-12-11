@@ -45,6 +45,12 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
    cruzado entre logins e papéis.
 10. ⬜ **Login por convite** (médio). Supabase Auth com cadastro público desligado, tabela `app_users` (papel e status),
     tela de entrar e sair, sessão no PWA.
+    - **Cloudflare Turnstile** (decidido em 10/12/2026, no lugar do reCAPTCHA, que o Supabase Auth não aceita) no login,
+      no "esqueci a senha" e no link de acesso: proteção do Supabase ligada no painel e `captchaToken` nas chamadas.
+      Chaves de teste do Turnstile nos previews e no ambiente local, senão os logins de teste falham.
+    - Domínio do Turnstile (`challenges.cloudflare.com`) liberado no CSP (`script-src` e `frame-src`) só para a tela de
+      login, no mesmo PR, testado sem `Refused to` no console.
+    - Regra grátis de limite de pedidos (rate limiting) no Cloudflare para `/api/*`.
 11. ⬜ **Dados no banco** (alto). As telas passam a ler e gravar no Supabase; cache local para abrir offline e sincronizar
     na volta; importação do JSON exportado pelo protótipo.
 12. ⬜ **Manter o banco acordado e backups** (baixo). Cron Trigger do Cloudflare fazendo uma consulta leve a cada poucos

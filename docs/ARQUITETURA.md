@@ -125,6 +125,15 @@ transações, `numeric`/inteiros para dinheiro e **Row Level Security** para sep
 ### Login e acesso de outras pessoas — ✅ Supabase Auth
 
 - E-mail e senha ou link mágico; **cadastro público desligado**: só entra quem for convidado.
+- **Proteção contra robôs: Cloudflare Turnstile** (decidido em 10/12/2026) no login, no "esqueci a senha" e no link de
+  acesso. Evita teste de senhas vazadas em massa e disparo de e-mails que esgotaria o limite baixo do Supabase grátis.
+  - **Por que não o reCAPTCHA:** o Supabase Auth só aceita hCaptcha e Turnstile; o reCAPTCHA exigiria passar o login por
+    uma API própria, é grátis só até 10 mil verificações por mês e envia dados do visitante ao Google (LGPD).
+  - O Turnstile é grátis, quase sempre invisível, sem cookies de rastreamento e fica na mesma conta do Cloudflare.
+  - Com a proteção ligada, **todo** pedido de login exige token válido: previews e ambiente local usam as chaves de teste
+    do Turnstile. Chamadas com a chave de serviço (painel de administração) não passam pelo captcha.
+  - Entra na política de privacidade (item 17).
+  - Não substitui o RLS, os limites da IA nem o limite de pedidos do Cloudflare.
 - Tabela `app_users` com `role` (`admin` ou `user`) e `status` (`ativo`, `suspenso`, e no futuro o plano). O "perfil"
   que aparece na interface é outra coisa: o espaço financeiro (ver Perfis, abaixo).
 - O **painel administrativo** (evolução da tela Ajustes) usa a rota `/api/admin/*`, a única com a chave de serviço do
@@ -266,6 +275,7 @@ Pesquisa de 09/12/2026. **Confirme os termos e limites no site da Pluggy antes d
 |---|---|
 | Cloudflare Pages, Functions, Cron, R2 (até 10 GB) | R$ 0 |
 | Supabase (plano Free) | R$ 0 |
+| Cloudflare Turnstile | R$ 0 |
 | Gemini API (plano gratuito) | R$ 0 |
 | Open Finance pelo Meu Pluggy (só contas do próprio Lucas, até 5 conexões) | R$ 0 |
 | Open Finance para outros usuários (agregador pago) | Só na fase de venda; preço sob consulta |
@@ -332,7 +342,8 @@ O JSON exportado pelo protótipo (rodapé → Exportar) será importável na pri
 
 Herdado do lucasemanuel.com.br (CLAUDE.md, CONTRIBUTING.md e `_headers` de lá):
 
-- **CSP estrito** no `_headers`: só recursos do próprio domínio (mais o domínio do Supabase em `connect-src`).
+- **CSP estrito** no `_headers`: só recursos do próprio domínio (mais o domínio do Supabase em `connect-src`). Única
+  exceção prevista: `https://challenges.cloudflare.com` (Turnstile) em `script-src` e `frame-src`, só na tela de login.
   Proibido `<script>`/`<style>` inline, atributo `style=""` e `on*=""`. Recurso externo novo = CSP no mesmo PR, testado
   no preview (console sem `Refused to`).
 - HSTS (começando curto), `X-Frame-Options: DENY`/`frame-ancestors 'none'`, `nosniff`, `Referrer-Policy`,
