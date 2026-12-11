@@ -9,8 +9,9 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 
 1. 🟡 **Organização do projeto** (baixo). Feito em 09/12/2026: `CLAUDE.md`, este roadmap, `docs/ARQUITETURA.md`,
    `CONTRIBUTING.md`, `SECURITY.md`, template de PR e `CODEOWNERS`. **Falta:** o Lucas confirmar as decisões pendentes
-   (quando fechar o repositório; Meu Pluggy; modelo de perfis). Decididos em 10/12/2026: front-end em Preact + Vite,
-   banco no Supabase e subdomínio `finance.lucasemanuel.com.br`.
+   (Meu Pluggy; modelo de perfis). Decididos em 10/12/2026: front-end em Preact + Vite, banco no Supabase, subdomínio
+   `finance.lucasemanuel.com.br`, repositório público até o item 18 (sem GitHub Pro) e **licença proprietária**
+   (todos os direitos reservados; o código até o commit `f7200f3` continua MIT).
 
 ## Fase 1 — Higiene da conta e do repositório
 
@@ -93,8 +94,15 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
     (inclusive da IA). A tela Ajustes continua sendo a configuração de cada usuário.
 17. ⬜ **LGPD** (médio). Política de privacidade e termos, exportar os próprios dados e excluir a conta. Obrigatório antes
     do primeiro usuário de fora.
-18. ⬜ **Repositório privado** (baixo). Fechar depois do item 4. Decidir se vale o GitHub Pro para manter os rulesets
-    (no plano grátis eles não valem em repositório privado).
+18. ⬜ **Repositório privado** (baixo). Decidido em 10/12/2026: o repositório **fica público durante a construção**
+    (proteção das branches, bloqueio de chaves vazadas, CodeQL e relato privado de falhas só são grátis em repositório
+    público) e **fecha antes do primeiro usuário de fora**, sem GitHub Pro. Nunca antes do item 4 (o GitHub Pages grátis
+    não publica repositório privado). Ao fechar:
+    - varrer o histórico com o **gitleaks** e colocá-lo no CI e num hook local (no lugar do push protection);
+    - **Semgrep** no CI (no lugar do CodeQL);
+    - hook local que recusa push direto na `main` (os rulesets deixam de valer; o fluxo por PR segue por disciplina);
+    - `SECURITY.md` com outro meio de contato (o relato privado do GitHub é só de repositório público);
+    - CI enxuto (2.000 minutos por mês no privado).
 19. ⬜ **Subdomínio `finance.lucasemanuel.com.br`** (baixo). Decidido em 10/12/2026: domínio personalizado no projeto
     `lcs-finance` do Pages, logo depois do item 4 (o Cloudflare cria o CNAME e o certificado). Nada muda no repositório
     nem no projeto do site. Domínio próprio no Registro.br só se houver venda.

@@ -21,6 +21,10 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
 - **Segredos** (chaves de API, service key do Supabase) só como segredo do Cloudflare ou `.dev.vars` local, nunca no Git
   nem no front-end.
 - **Não usar Next.js nem Vercel** (decisão herdada do site).
+- **Licença proprietária** (todos os direitos reservados, `LICENSE`) desde 10/12/2026; o código até o commit `f7200f3`
+  continua MIT. Não adicionar dependências com licença que obrigue a abrir o código (GPL, AGPL); MIT, BSD, Apache e ISC
+  servem.
+- **Repositório público até o item 18** do roadmap, sem GitHub Pro (ver o item para o que muda ao fechar).
 
 ## Stack
 
@@ -114,8 +118,9 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
 
 ## Pendências abertas
 
-- Decisões de arquitetura a confirmar (ARQUITETURA.md, "Decisões pendentes"): quando fechar o repositório. Já
-  decididos: front-end em Preact, banco no Supabase e subdomínio `finance.lucasemanuel.com.br` (item 19).
+- Decisões a confirmar (ARQUITETURA.md, "Decisões pendentes"): Meu Pluggy e modelo de perfis. Já decididos: front-end
+  em Preact, banco no Supabase, subdomínio `finance.lucasemanuel.com.br` (item 19), repositório público até o item 18 e
+  licença proprietária.
 - Ícone do app: o Lucas vai trocar depois.
 - IA: o Lucas cria a chave no Google AI Studio quando chegar o item de IA.
 - Open Finance: o Lucas cria a conta no Meu Pluggy e escolhe os bancos (até 5) quando chegar o item 27; perguntar à

@@ -273,9 +273,9 @@ Pesquisa de 09/12/2026. **Confirme os termos e limites no site da Pluggy antes d
 
 **Pontos de atenção com custo zero:**
 
-- **Regras de proteção de branch (rulesets) em repositório privado exigem plano pago do GitHub.** Enquanto o
-  repositório for público, o fluxo `develop`/`main` fica protegido como no site; ao fechar, as regras passam a valer
-  só por disciplina (e pelo CI), a menos que o Lucas assine o GitHub Pro.
+- **Regras de proteção de branch (rulesets) em repositório privado exigem plano pago do GitHub.** Decisão: sem GitHub
+  Pro. Enquanto o repositório for público, o fluxo `develop`/`main` fica protegido como no site; ao fechar (item 18),
+  as regras passam a valer por disciplina, CI e hook local.
 - O GitHub Actions em repositório privado tem cota mensal de minutos: CI enxuto e backups com pouca duração.
 - Nenhum serviço deve ficar com cartão cadastrado para cobrança automática.
 
@@ -360,8 +360,9 @@ Específico do LCS Finance:
 1. ✅ Front-end: **Preact + Vite** (decidido em 10/12/2026).
 2. ✅ Banco e login: **Supabase** (decidido em 10/12/2026).
 3. ✅ Domínio: **subdomínio do lucasemanuel.com.br**, previsto `finance.lucasemanuel.com.br` (decidido em 10/12/2026).
-4. Quando fechar o repositório (depois de migrar para o Cloudflare Pages) e se vale o GitHub Pro para manter as
-   regras de branch.
+4. ✅ Repositório: **público durante a construção**, fechado antes do primeiro usuário de fora (item 18), **sem GitHub
+   Pro**, com gitleaks, Semgrep e hook local no lugar das proteções pagas. **Licença proprietária** desde 10/12/2026
+   (o código até o commit `f7200f3` continua MIT).
 5. Open Finance: confirmar o **Meu Pluggy** para as próprias contas (e quais bancos conectar, até 5) e perguntar à
    Pluggy se o plano grátis aceita conta PJ.
 6. Perfis: confirmar o modelo login × perfil × papel (dono, editor, leitor) **antes do item 9**, porque ele define o

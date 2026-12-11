@@ -49,4 +49,5 @@ sem custo de infraestrutura. Veja [ROADMAP.md](ROADMAP.md), [docs/ARQUITETURA.md
 
 ## Licenças
 
-Código sob MIT (ver `LICENSE`). Fonte JetBrains Mono sob SIL OFL 1.1 (`fonts/jetbrains-mono-OFL.txt`).
+Código **proprietário, todos os direitos reservados** (ver `LICENSE`): estar público não dá licença de uso. As versões
+até o commit `f7200f3` foram publicadas sob MIT e continuam sob ela. Fonte JetBrains Mono sob SIL OFL 1.1 (`fonts/jetbrains-mono-OFL.txt`).

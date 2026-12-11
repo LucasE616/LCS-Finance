@@ -1,21 +1,31 @@
-MIT License
+LCS Finance
+Copyright (c) 2026 Lucas Emanuel Santos Martins. Todos os direitos reservados.
 
-Copyright (c) 2026 Lucas Emanuel Santos Martins
+Este software, incluindo o código-fonte, a documentação, o design e os demais arquivos
+deste repositório (o "Software"), é de propriedade exclusiva do titular acima.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+O fato de o código estar visível publicamente NÃO concede nenhuma licença. Sem
+autorização prévia e por escrito do titular, é proibido:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+- copiar, modificar, adaptar, traduzir ou criar obras derivadas do Software;
+- distribuir, publicar, sublicenciar, alugar, vender ou oferecer o Software, no todo
+  ou em parte, inclusive como serviço (SaaS);
+- usar o Software, no todo ou em parte, para fins comerciais.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+É permitido apenas visualizar o código no GitHub, nos termos de uso do próprio GitHub.
+
+Componentes de terceiros mantêm as próprias licenças, indicadas junto a eles (por
+exemplo, a fonte JetBrains Mono, sob a SIL Open Font License 1.1, em fonts/).
+
+Versões anteriores: o código publicado neste repositório até o commit f7200f3
+(10/12/2026), inclusive, foi distribuído sob a licença MIT, e essas versões continuam
+sob ela. Todo o código adicionado ou alterado depois dele segue esta licença.
+
+O SOFTWARE É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIAS DE QUALQUER TIPO.
+
+---
+
+English summary: All rights reserved. Public visibility of this repository grants no
+license. No copying, modification, distribution, commercial use or use as a service
+without prior written permission. Code up to and including commit f7200f3 was released
+under the MIT License and those versions remain under it.

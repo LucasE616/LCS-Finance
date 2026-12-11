@@ -7,6 +7,9 @@ em [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
 > **Situação atual:** o protótipo ainda recebe commits direto na `main`. O fluxo abaixo passa a valer com o item 2 do
 > roadmap (criação da `develop` e proteção das branches).
 
+> **Licença:** o código é proprietário (ver [LICENSE](LICENSE)). Contribuições externas só com acordo prévio com o
+> titular.
+
 ## Branches e ambientes
 
 | Branch | Ambiente | Recebe |
