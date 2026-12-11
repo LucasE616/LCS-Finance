@@ -44,8 +44,9 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
   perfis por `space_members` com papel `dono`, `editor` ou `leitor`. Serve para separar gastos, perfil PJ e cuidar da
   conta de outra pessoa.
 - **IA** por uma interface de provedor; o primeiro é o **Google Gemini** no plano gratuito (Google AI Studio).
-- **Open Finance** por agregador: **Meu Pluggy** (grátis, uso pessoal, só as contas do Lucas); para outros usuários,
-  agregador pago na fase de venda. Importação OFX/CSV como alternativa grátis. Nunca pedir nem guardar senha de banco.
+- **Open Finance e integrações com bancos: adiados** em 10/12/2026 (itens 27, 28, 29 e 34). O plano (Meu Pluggy, bancos
+  PJ) fica na arquitetura; não propor até o Lucas retomar. Importação OFX/CSV (item 26) segue. Nunca pedir nem guardar
+  senha de banco.
 - Backups com `pg_dump` agendado no GitHub Actions para o R2 (Cloudflare) ou o Object Storage (Oracle).
 - O MVP em FastAPI + React da pasta local `D:\00-LCS\Code-12345\finance` **não continua**: é só referência das regras.
 
@@ -118,13 +119,11 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
 
 ## Pendências abertas
 
-- Decisões a confirmar (ARQUITETURA.md, "Decisões pendentes"): Meu Pluggy e modelo de perfis. Já decididos: front-end
+- Decisões a confirmar (ARQUITETURA.md, "Decisões pendentes"): modelo de perfis. Integrações com bancos adiadas. Já decididos: front-end
   em Preact, banco no Supabase, subdomínio `finance.lucasemanuel.com.br` (item 19), repositório público até o item 18 e
   licença proprietária.
 - Ícone do app: o Lucas vai trocar depois.
 - IA: o Lucas cria a chave no Google AI Studio quando chegar o item de IA.
-- Open Finance: o Lucas cria a conta no Meu Pluggy e escolhe os bancos (até 5) quando chegar o item 27; perguntar à
-  Pluggy se o plano grátis aceita conta PJ (item 34).
 - Perfis: confirmar o modelo login × perfil × papel antes do item 9 (define o esquema do banco).
 
 ## Histórico resumido

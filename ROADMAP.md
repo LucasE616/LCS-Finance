@@ -9,7 +9,7 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 
 1. 🟡 **Organização do projeto** (baixo). Feito em 09/12/2026: `CLAUDE.md`, este roadmap, `docs/ARQUITETURA.md`,
    `CONTRIBUTING.md`, `SECURITY.md`, template de PR e `CODEOWNERS`. **Falta:** o Lucas confirmar as decisões pendentes
-   (Meu Pluggy; modelo de perfis). Decididos em 10/12/2026: front-end em Preact + Vite, banco no Supabase, subdomínio
+   (modelo de perfis). Integrações com bancos adiadas. Decididos em 10/12/2026: front-end em Preact + Vite, banco no Supabase, subdomínio
    `finance.lucasemanuel.com.br`, repositório público até o item 18 (sem GitHub Pro) e **licença proprietária**
    (todos os direitos reservados; o código até o commit `f7200f3` continua MIT).
 
@@ -75,17 +75,20 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 
 ## Fase 5b — Open Finance
 
+> **Integrações com bancos adiadas em 10/12/2026** (itens 27, 28, 29 e 34), a pedido do Lucas. O plano continua na
+> arquitetura para quando voltar. A importação de OFX/CSV (item 26) não depende de agregador e segue na ordem.
+
 26. ⬜ **Importar extrato OFX/CSV e conciliação** (médio). Base comum para o Open Finance: tabela `bank_transactions`
     com id externo (sem duplicar), tela de revisão que casa com os lançamentos, sugere categoria e identifica faturas e
     contas fixas pagas. Grátis para todos os usuários. ↪ incorpora o item 24.
-27. ⬜ **Open Finance pelo Meu Pluggy** (médio). `BankSyncProvider` com o `PluggyProvider`, conexão autorizada no app
+27. ⏸ **Open Finance pelo Meu Pluggy** (adiado) (médio). `BankSyncProvider` com o `PluggyProvider`, conexão autorizada no app
     do banco, credenciais como segredos do Cloudflare, sincronização diária pelo Cron Trigger, aviso de consentimento
     vencendo (12 meses). Só as contas do próprio Lucas (até 5 conexões, plano gratuito para uso pessoal).
-34. ⬜ **Bancos PJ** (médio). Contas de empresa ligadas ao perfil `pj`: pela Pluggy, se o Meu Pluggy aceitar CNPJ
+34. ⏸ **Bancos PJ** (adiado) (médio). Contas de empresa ligadas ao perfil `pj`: pela Pluggy, se o Meu Pluggy aceitar CNPJ
     (confirmar com o suporte); senão, pela API própria do banco (ex.: Inter Empresas, com certificado mTLS) como mais
     um `BankSyncProvider`, ou por OFX/CSV (item 26).
-28. ⬜ **Saldos automáticos no Guardado** (baixo). Os saldos das contas conectadas viram uma posição no Guardado.
-29. 🔍 **Open Finance para outros usuários** (alto). Plano pago de agregador (Pluggy, Belvo ou outro), só com a venda
+28. ⏸ **Saldos automáticos no Guardado** (adiado, depende do item 27) (baixo). Os saldos das contas conectadas viram uma posição no Guardado.
+29. ⏸ **Open Finance para outros usuários** (adiado) (alto). Plano pago de agregador (Pluggy, Belvo ou outro), só com a venda
     (Fase 7) e com o custo coberto pelo plano do usuário.
 
 ## Fase 6 — Painel administrativo e outros usuários
@@ -123,5 +126,5 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 
 ## Ordem sugerida
 
-1 → 2 → 3 → 4 → 19 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 30 → 12 → 13 → 14 → 26 → 27 → 28 → 32 → 34 → 31 → 33 → 16 → 17 → 18.
-Os itens 15, 20 a 23, 25 e 29 entram quando fizer sentido.
+1 → 2 → 3 → 4 → 19 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 30 → 12 → 13 → 14 → 26 → 32 → 31 → 33 → 16 → 17 → 18.
+Os itens 15, 20 a 23 e 25 entram quando fizer sentido. Os itens 27, 28, 29 e 34 (integrações com bancos) estão adiados.

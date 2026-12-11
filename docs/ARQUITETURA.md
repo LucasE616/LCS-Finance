@@ -180,7 +180,10 @@ A resposta é separar **login** (quem entra) de **perfil** (o conjunto de dados 
 - Os limites do plano grátis (pedidos por minuto e por dia) variam por modelo: o app mostra uma mensagem clara quando
   o limite acaba, sem travar o resto.
 
-### Open Finance — 🟡 possível, com o Meu Pluggy para uso pessoal
+### Open Finance — ⏸ adiado em 10/12/2026 (plano guardado para quando voltar)
+
+O Lucas decidiu deixar a integração com a Pluggy e com os bancos para depois. O que segue é o plano para quando o
+assunto voltar; a importação de OFX/CSV (item 26) não depende dele.
 
 Pesquisa de 09/12/2026. **Confirme os termos e limites no site da Pluggy antes de implementar.**
 
@@ -363,7 +366,7 @@ Específico do LCS Finance:
 4. ✅ Repositório: **público durante a construção**, fechado antes do primeiro usuário de fora (item 18), **sem GitHub
    Pro**, com gitleaks, Semgrep e hook local no lugar das proteções pagas. **Licença proprietária** desde 10/12/2026
    (o código até o commit `f7200f3` continua MIT).
-5. Open Finance: confirmar o **Meu Pluggy** para as próprias contas (e quais bancos conectar, até 5) e perguntar à
-   Pluggy se o plano grátis aceita conta PJ.
+5. ⏸ Open Finance e integrações com bancos: **adiados** (10/12/2026). Quando voltar: confirmar o Meu Pluggy, escolher os
+   bancos (até 5) e perguntar à Pluggy se o plano grátis aceita conta PJ.
 6. Perfis: confirmar o modelo login × perfil × papel (dono, editor, leitor) **antes do item 9**, porque ele define o
    esquema do banco.
