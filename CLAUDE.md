@@ -34,7 +34,7 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
 
 - **TypeScript** (`strict`) em tudo; JavaScript só onde for obrigatório. **Node.js LTS** para desenvolvimento, build,
   testes e scripts.
-- Front-end PWA com Vite; API em **Cloudflare Pages Functions** com **Hono** (portável para Node numa VM da Oracle).
+- Front-end PWA em **Preact** com Vite (decidido em 10/12/2026), Signals, TanStack Query, Dexie (offline) e Zod; API em **Cloudflare Pages Functions** com **Hono** (portável para Node numa VM da Oracle).
 - **Supabase**: PostgreSQL com RLS em todas as tabelas + Auth (só por convite).
 - **Perfis:** login ≠ perfil. Todo dado pertence a um perfil (`spaces`: PF, PJ ou compartilhado); logins entram nos
   perfis por `space_members` com papel `dono`, `editor` ou `leitor`. Serve para separar gastos, perfil PJ e cuidar da
@@ -114,8 +114,8 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
 
 ## Pendências abertas
 
-- Decisões de arquitetura a confirmar (ARQUITETURA.md, "Decisões pendentes"): front sem framework ou React; Supabase,
-  Neon ou Postgres na Oracle; domínio; quando fechar o repositório.
+- Decisões de arquitetura a confirmar (ARQUITETURA.md, "Decisões pendentes"): Supabase, Neon ou Postgres na Oracle;
+  domínio; quando fechar o repositório. Front-end já decidido: Preact.
 - Ícone do app: o Lucas vai trocar depois.
 - IA: o Lucas cria a chave no Google AI Studio quando chegar o item de IA.
 - Open Finance: o Lucas cria a conta no Meu Pluggy e escolhe os bancos (até 5) quando chegar o item 27; perguntar à

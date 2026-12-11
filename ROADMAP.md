@@ -9,7 +9,8 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 
 1. 🟡 **Organização do projeto** (baixo). Feito em 09/12/2026: `CLAUDE.md`, este roadmap, `docs/ARQUITETURA.md`,
    `CONTRIBUTING.md`, `SECURITY.md`, template de PR e `CODEOWNERS`. **Falta:** o Lucas confirmar as decisões pendentes
-   (front sem framework ou React; Supabase; domínio; quando fechar o repositório).
+   (Supabase; domínio; quando fechar o repositório; Meu Pluggy; modelo de perfis). Front-end decidido em 10/12/2026:
+   Preact + Vite.
 
 ## Fase 1 — Higiene da conta e do repositório
 
@@ -29,8 +30,9 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 
 ## Fase 3 — TypeScript e Node.js
 
-6. ⬜ **Base em TypeScript** (médio). `package.json` com workspaces, Node LTS, TypeScript `strict`, ESLint e Prettier,
-   Vite para o front. Protótipo migrado para `apps/web/` sem mudar o visual nem o comportamento.
+6. ⬜ **Base em TypeScript com Preact** (médio). `package.json` com workspaces, Node LTS, TypeScript `strict`, ESLint e
+   Prettier, Vite com Preact, `@preact/signals`, `preact-iso` e `vite-plugin-pwa`. Protótipo migrado para `apps/web/` como
+   componentes, sem mudar o visual nem o comportamento.
 7. ⬜ **Regras de negócio em `packages/core`** (médio). Dinheiro em centavos, mês de referência, fatura por dia de
    fechamento, parcelas e recorrências, totais por categoria, com testes no Vitest (portando o que o MVP local já tinha).
 8. ⬜ **CI no GitHub Actions** (baixo). Lint, tipos, testes e build em todo PR; o PR só entra com tudo verde.

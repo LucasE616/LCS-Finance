@@ -68,14 +68,37 @@ Status das decisões: ✅ decidido · 🟡 recomendado, falta o Lucas confirmar 
 - O MVP em Python (FastAPI) + React, que existe só na pasta local do Lucas, **não continua**. Ele serve de referência das
   regras já testadas (centavos, faturas, parcelas, recorrências), que serão portadas para `packages/core`.
 
-### Front-end — 🟡 TypeScript sem framework, com Vite
+### Front-end — ✅ Preact + Vite (decidido em 10/12/2026)
 
-| Opção | Prós | Contras |
-|---|---|---|
-| **TS sem framework + Vite** (recomendado) | Reaproveita o protótipo, segue o "sem framework" do site, bundle pequeno, PWA já pronto | Mais código manual de interface |
-| React + Vite | Ecossistema grande; o MVP local já tinha telas em React | Dependência pesada; reescrever o protótipo; foge do padrão do site |
+O roadmap traz muita interface (perfis, sincronização offline, conciliação bancária, convites, painel de administração).
+Sem framework, o protótipo já tinha virado um mini-framework caseiro (template `html`, `store`, redesenho), que só
+cresceria. O **Preact** (~4 KB) resolve isso com a API do React, sem o peso dele.
 
-Decisão pendente do Lucas. A recomendação mantém a identidade e o PWA do protótipo e só adiciona tipagem e build.
+| Opção | Por que ficou de fora |
+|---|---|
+| TS sem framework | Estado, formulários e sincronização todos à mão |
+| React | ~45 KB; pesado para um PWA que precisa abrir rápido no celular (o Preact usa a mesma API) |
+| Svelte 5, SolidJS | Boas opções, mas sintaxe própria ou comunidade menor |
+| Next.js, Remix, Angular, Astro | Renderização no servidor não ajuda um app atrás de login; Next.js descartado; Angular pesado; Astro é para conteúdo |
+
+**Bibliotecas de apoio:**
+
+| Para quê | Escolha |
+|---|---|
+| Estado | `@preact/signals` |
+| Rotas | `preact-iso` (ou `wouter`) |
+| Dados do servidor (cache, recarregar) | TanStack Query |
+| Offline (IndexedDB) | Dexie, com sincronização própria |
+| PWA | `vite-plugin-pwa` (Workbox) |
+| Validação (front e API, esquemas compartilhados) | Zod |
+| Banco | `supabase-js` com tipos gerados pela Supabase CLI |
+| Testes | Vitest e `@testing-library/preact` (unidade), Playwright (ponta a ponta) |
+| Gráficos | os SVG do protótipo, como componentes |
+
+- **Sem ORM no front.** Drizzle ou Prisma se conectam ao banco como administrador e **passam por cima do RLS**: se
+  entrarem, só na API e com cuidado.
+- A migração (item 6) mantém o CSS, a identidade visual, os atalhos e a paleta `Ctrl K`, e reescreve as telas como
+  componentes. JSX segue o CSP: nada de `style=""` no HTML gerado (usar classes; `.style.x` pelo JS continua permitido).
 
 ### Hospedagem do front e da API — ✅ Cloudflare Pages + Pages Functions
 
@@ -250,7 +273,7 @@ Pesquisa de 09/12/2026. **Confirme os termos e limites no site da Pluggy antes d
 ## Estrutura do repositório (alvo)
 
 ```
-apps/web/            PWA em TypeScript (o protótipo atual migrado), build com Vite
+apps/web/            PWA em Preact + TypeScript (o protótipo atual migrado), build com Vite
 functions/api/       Pages Functions (Hono): ia, admin
 packages/core/       regras de negócio puras e testadas: dinheiro em centavos, faturas, parcelas, recorrências
 supabase/            migrações SQL, políticas RLS e seed das categorias
@@ -323,7 +346,7 @@ Específico do LCS Finance:
 
 ## Decisões pendentes (para o Lucas)
 
-1. Front-end: **TS sem framework** (recomendado) ou React.
+1. ✅ Front-end: **Preact + Vite** (decidido em 10/12/2026).
 2. Banco e login: **Supabase** (recomendado), Neon ou Postgres na Oracle.
 3. Nome e momento do domínio (ou subdomínio do lucasemanuel.com.br).
 4. Quando fechar o repositório (depois de migrar para o Cloudflare Pages) e se vale o GitHub Pro para manter as
