@@ -4,8 +4,8 @@ O LCS Finance é um projeto pessoal do Lucas Emanuel, mas segue o fluxo de um ti
 [lucasemanuel.com.br](https://github.com/LucasE616/lucasemanuel.com.br). Planos em [ROADMAP.md](ROADMAP.md) e arquitetura
 em [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
 
-> **Situação atual:** o protótipo ainda recebe commits direto na `main`. O fluxo abaixo passa a valer com o item 2 do
-> roadmap (criação da `develop` e proteção das branches).
+> **Desde 10/12/2026:** `develop` é a branch padrão, e a `main` e a `develop` são protegidas por um ruleset. Até o item 4
+> do roadmap (Cloudflare Pages) não há preview por PR: a produção é o GitHub Pages, que publica a `main`.
 
 > **Licença:** o código é proprietário (ver [LICENSE](LICENSE)). Contribuições externas só com acordo prévio com o
 > titular.

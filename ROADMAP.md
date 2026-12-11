@@ -15,9 +15,10 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 
 ## Fase 1 — Higiene da conta e do repositório
 
-2. ⬜ **Fluxo com `develop` e proteção das branches** (baixo). Criar a `develop` (padrão), ruleset na `main` e na `develop`
-   (sem push direto, sem force push, sem exclusão; só PR), como no lucasemanuel.com.br. Enquanto o repositório for público,
-   o ruleset é grátis.
+2. ✅ **Fluxo com `develop` e proteção das branches** (baixo). Feito em 10/12/2026: `develop` criada a partir da `main` e
+   definida como padrão; ruleset na `main` e na `develop` (sem exclusão, sem force push, só PR, com merge ou squash, sem
+   aprovação obrigatória porque o Lucas é o único revisor); exclusão automática das branches depois do merge. Enquanto o
+   repositório for público, o ruleset é grátis.
 3. ⬜ **Segurança da conta e do repositório** (baixo). 2FA no GitHub, e-mail noreply nos commits, Dependabot, varredura
    de segredos (secret scanning + push protection) e relato privado de vulnerabilidades.
 

@@ -104,10 +104,13 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
 
 ## Fluxo de trabalho
 
-- **Hoje:** só existe a `main`, com commits diretos (protótipo). Mensagens em pt-BR.
-- **A partir do item 2 do roadmap:** fluxo do site, descrito em [CONTRIBUTING.md](CONTRIBUTING.md): `develop` padrão,
-  branch por item → PR com squash → release `develop` → `main` com merge commit. **Nunca faça push direto nem merge
-  depois disso:** abra o PR e deixe o Lucas revisar e mergear.
+- **Desde 10/12/2026 (item 2):** fluxo do site, descrito em [CONTRIBUTING.md](CONTRIBUTING.md). `develop` é a branch
+  padrão; `main` é a produção (o GitHub Pages publica a `main`). As duas são protegidas por um ruleset (sem push direto,
+  sem force push, sem exclusão; só PR, com merge ou squash). Trabalho: branch a partir da `develop` → PR para a `develop`
+  com **squash**. Release: PR `develop` → `main` com **merge commit** (nunca squash). **Nunca faça push direto nem
+  merge:** envie a branch e deixe o Lucas abrir, revisar e mergear o PR. Sem o `gh`, passe o link de criação do PR
+  (`https://github.com/LucasE616/LCS-Finance/compare/develop...<branch>?expand=1`).
+- Até o item 4 (Cloudflare Pages) não há preview por branch: teste localmente antes do PR.
 - Conventional Commits em pt-BR (`feat(cartoes): limite por cartão`). Mensagens com aspas: escreva num arquivo e use
   `git commit -F arquivo`.
 - Windows, PowerShell 5.1 e Git Bash. O `gh` CLI não está instalado; o Git usa o Git Credential Manager.
