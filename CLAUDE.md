@@ -119,12 +119,11 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
 
 ## Pendências abertas
 
-- Decisões a confirmar (ARQUITETURA.md, "Decisões pendentes"): modelo de perfis. Integrações com bancos adiadas. Já decididos: front-end
-  em Preact, banco no Supabase, subdomínio `finance.lucasemanuel.com.br` (item 19), repositório público até o item 18 e
-  licença proprietária.
+- Decisões de arquitetura: todas tomadas em 10/12/2026 (front-end em Preact, banco no Supabase, subdomínio
+  `finance.lucasemanuel.com.br`, repositório público até o item 18, licença proprietária, modelo de perfis). Integrações
+  com bancos adiadas.
 - Ícone do app: o Lucas vai trocar depois.
 - IA: o Lucas cria a chave no Google AI Studio quando chegar o item de IA.
-- Perfis: confirmar o modelo login × perfil × papel antes do item 9 (define o esquema do banco).
 
 ## Histórico resumido
 
@@ -135,3 +134,5 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
 4. Tela Ajustes: painel de cadastros (categorias, contas fixas, cartões, bancos, pessoas), preferências e dados (`a72b889`).
 5. 09/12/2026: arquitetura alvo, roadmap e documentação do projeto (este arquivo); no mesmo dia, Open Finance pelo
    Meu Pluggy (Fase 5b do roadmap), perfis PF/PJ com compartilhamento (Fase 4b) e bancos PJ (item 34).
+6. 10/12/2026: decisões de arquitetura fechadas (item 1): Preact + Vite, Supabase, subdomínio, repositório público até o
+   item 18, licença proprietária, modelo de perfis confirmado; integrações com bancos adiadas.

@@ -132,7 +132,7 @@ transações, `numeric`/inteiros para dinheiro e **Row Level Security** para sep
 - Venda (futuro): webhook do Mercado Pago ou Stripe chega numa Function, que atualiza o plano do login (`app_users`). Só quando
   houver venda; nenhum dos dois cobra para ficar parado.
 
-### Perfis (espaços financeiros) — 🟡 recomendado, decidir antes do item 9
+### Perfis (espaços financeiros) — ✅ decidido em 10/12/2026
 
 Pedido em 09/12/2026: separar gastos de alguma maneira e permitir que o mesmo login controle a conta de outra pessoa.
 A resposta é separar **login** (quem entra) de **perfil** (o conjunto de dados financeiros).
@@ -368,5 +368,6 @@ Específico do LCS Finance:
    (o código até o commit `f7200f3` continua MIT).
 5. ⏸ Open Finance e integrações com bancos: **adiados** (10/12/2026). Quando voltar: confirmar o Meu Pluggy, escolher os
    bancos (até 5) e perguntar à Pluggy se o plano grátis aceita conta PJ.
-6. Perfis: confirmar o modelo login × perfil × papel (dono, editor, leitor) **antes do item 9**, porque ele define o
-   esquema do banco.
+6. ✅ Perfis: modelo login × perfil × papel (dono, editor, leitor) confirmado em 10/12/2026. Um login pode ter as
+   próprias finanças e as de um familiar (perfil gerenciado), e o modelo cobre separar gastos, perfil compartilhado e
+   perfil de empresa. Define o esquema do item 9.

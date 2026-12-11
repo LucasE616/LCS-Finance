@@ -7,11 +7,11 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 
 ## Fase 0 — Protótipo e organização
 
-1. 🟡 **Organização do projeto** (baixo). Feito em 09/12/2026: `CLAUDE.md`, este roadmap, `docs/ARQUITETURA.md`,
-   `CONTRIBUTING.md`, `SECURITY.md`, template de PR e `CODEOWNERS`. **Falta:** o Lucas confirmar as decisões pendentes
-   (modelo de perfis). Integrações com bancos adiadas. Decididos em 10/12/2026: front-end em Preact + Vite, banco no Supabase, subdomínio
-   `finance.lucasemanuel.com.br`, repositório público até o item 18 (sem GitHub Pro) e **licença proprietária**
-   (todos os direitos reservados; o código até o commit `f7200f3` continua MIT).
+1. ✅ **Organização do projeto** (baixo). Feito em 09–10/12/2026: `CLAUDE.md`, este roadmap, `docs/ARQUITETURA.md`,
+   `CONTRIBUTING.md`, `SECURITY.md`, template de PR e `CODEOWNERS`. Decisões: front-end em Preact + Vite, banco no
+   Supabase, subdomínio `finance.lucasemanuel.com.br`, repositório público até o item 18 (sem GitHub Pro), **licença
+   proprietária** (o código até o commit `f7200f3` continua MIT), modelo de perfis login × perfil × papel e integrações
+   com bancos adiadas.
 
 ## Fase 1 — Higiene da conta e do repositório
 
