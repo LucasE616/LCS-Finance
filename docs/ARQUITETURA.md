@@ -109,20 +109,20 @@ cresceria. O **Preact** (~4 KB) resolve isso com a API do React, sem o peso dele
 - Limites grátis conhecidos: builds mensais limitados (centenas), banda sem limite, Functions dentro da cota do Workers
   (100 mil requisições/dia, CPU curta por requisição). Sobra para uso pessoal e os primeiros usuários.
 
-### Banco de dados — 🟡 PostgreSQL no Supabase
+### Banco de dados — ✅ PostgreSQL no Supabase (decidido em 10/12/2026)
 
 O PostgreSQL é viável e é a escolha recomendada: relacional (combina com lançamentos, faturas e parcelas), com
 transações, `numeric`/inteiros para dinheiro e **Row Level Security** para separar usuários.
 
 | Opção | Grátis | Prós | Contras |
 |---|---|---|---|
-| **Supabase** (recomendado) | 2 projetos, ~500 MB de banco, Auth com ~50 mil usuários/mês | Postgres + **Auth** + RLS + API prontos; migrações em SQL no repositório | **Pausa o projeto após ~7 dias sem uso** (resolvido com o Cron do Cloudflare); sem backup baixável no grátis (resolvido com o `pg_dump` agendado) |
+| **Supabase** (escolhido) | 2 projetos, ~500 MB de banco, Auth com ~50 mil usuários/mês | Postgres + **Auth** + RLS + API prontos; migrações em SQL no repositório | **Pausa o projeto após ~7 dias sem uso** (resolvido com o Cron do Cloudflare); sem backup baixável no grátis (resolvido com o `pg_dump` agendado) |
 | Neon | ~0,5 GB, suspende e acorda sozinho | Postgres puro, branches de banco | Sem Auth no mesmo pacote; mais peças para montar o login |
 | Postgres numa VM da Oracle | Tudo que couber na VM | Controle total | Atualizações, segurança e backups por conta do Lucas; risco de a Oracle recuperar VM ociosa |
 | Cloudflare D1 | 5 GB | Na mesma conta do Pages | SQLite, sem RLS nem Auth; serve para cache, não para o banco principal |
 | Oracle Autonomous DB | 2 bancos de 20 GB | Bem generoso | É Oracle Database, não PostgreSQL |
 
-### Login e acesso de outras pessoas — 🟡 Supabase Auth
+### Login e acesso de outras pessoas — ✅ Supabase Auth
 
 - E-mail e senha ou link mágico; **cadastro público desligado**: só entra quem for convidado.
 - Tabela `app_users` com `role` (`admin` ou `user`) e `status` (`ativo`, `suspenso`, e no futuro o plano). O "perfil"
@@ -238,12 +238,22 @@ Pesquisa de 09/12/2026. **Confirme os termos e limites no site da Pluggy antes d
 - Papel previsto: destino de backups e **plano B** para rodar a API em Node (Hono) e/ou o Postgres se os limites do
   Cloudflare ou do Supabase apertarem.
 
-### Domínio — 🔍 Registro.br, quando fizer sentido
+### Domínio — ✅ subdomínio do lucasemanuel.com.br (decidido em 10/12/2026)
 
-- Até lá: `lcs-finance.pages.dev` (grátis). Depois: `.com.br` no Registro.br (cerca de R$ 40 por ano), com DNS no
-  Cloudflare, como o lucasemanuel.com.br. Alternativa sem custo: subdomínio do próprio site
-  (ex.: `finance.lucasemanuel.com.br`).
-- Sem e-mail no domínio: TXT `v=spf1 -all` e `v=DMARC1; p=reject;`, como no site.
+- Endereço previsto: **`finance.lucasemanuel.com.br`** (o nome do subdomínio ainda pode mudar). Custo zero.
+- **Como liga:** no item 4, o projeto `lcs-finance` do Cloudflare Pages recebe o domínio personalizado; como o DNS do
+  lucasemanuel.com.br já está na mesma conta do Cloudflare, ele cria sozinho o CNAME `finance` →
+  `lcs-finance.pages.dev` e emite o certificado. Até lá, `lcs-finance.pages.dev`.
+- **Nada muda no site:** nenhum código no repositório do lucasemanuel.com.br (só, se quiser, uma linha na lista de
+  registros DNS do CLAUDE.md de lá, por PR), nem no projeto `lucasemanuel` do Pages (`_headers`, CSP, build e deploys
+  são de cada projeto). O HSTS do site não tem `includeSubDomains`; se ganhar, o app já é HTTPS. O site não usa cookies,
+  e a sessão do Supabase fica no `localStorage`, separado por origem.
+- **E-mail:** o SPF `-all` e o DMARC `p=reject` do domínio valem também para o subdomínio. Os convites do Supabase grátis
+  saem do e-mail do próprio Supabase (limite baixo, suficiente para convites). Se um dia os e-mails saírem de
+  `@finance.lucasemanuel.com.br`, criar os registros do provedor (SPF/DKIM) para o subdomínio.
+- **Supabase Auth:** `https://finance.lucasemanuel.com.br` como Site URL e URL de retorno (item 10).
+- **Venda (futuro):** um domínio próprio no Registro.br (cerca de R$ 40 por ano) pode ser somado ao projeto do Pages.
+  Na troca, quem instalou o PWA reinstala e entra de novo; os dados ficam no Supabase.
 
 ---
 
@@ -258,7 +268,8 @@ Pesquisa de 09/12/2026. **Confirme os termos e limites no site da Pluggy antes d
 | Open Finance para outros usuários (agregador pago) | Só na fase de venda; preço sob consulta |
 | GitHub (repositório privado, Actions dentro da cota) | R$ 0 |
 | Oracle Always Free (se usar) | R$ 0 (pede cartão só para verificar) |
-| Domínio `.com.br` (opcional) | ~R$ 40/ano |
+| Subdomínio `finance.lucasemanuel.com.br` | R$ 0 |
+| Domínio `.com.br` próprio (só se houver venda) | ~R$ 40/ano |
 
 **Pontos de atenção com custo zero:**
 
@@ -347,8 +358,8 @@ Específico do LCS Finance:
 ## Decisões pendentes (para o Lucas)
 
 1. ✅ Front-end: **Preact + Vite** (decidido em 10/12/2026).
-2. Banco e login: **Supabase** (recomendado), Neon ou Postgres na Oracle.
-3. Nome e momento do domínio (ou subdomínio do lucasemanuel.com.br).
+2. ✅ Banco e login: **Supabase** (decidido em 10/12/2026).
+3. ✅ Domínio: **subdomínio do lucasemanuel.com.br**, previsto `finance.lucasemanuel.com.br` (decidido em 10/12/2026).
 4. Quando fechar o repositório (depois de migrar para o Cloudflare Pages) e se vale o GitHub Pro para manter as
    regras de branch.
 5. Open Finance: confirmar o **Meu Pluggy** para as próprias contas (e quais bancos conectar, até 5) e perguntar à

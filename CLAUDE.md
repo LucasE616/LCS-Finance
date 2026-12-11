@@ -114,8 +114,8 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
 
 ## Pendências abertas
 
-- Decisões de arquitetura a confirmar (ARQUITETURA.md, "Decisões pendentes"): Supabase, Neon ou Postgres na Oracle;
-  domínio; quando fechar o repositório. Front-end já decidido: Preact.
+- Decisões de arquitetura a confirmar (ARQUITETURA.md, "Decisões pendentes"): quando fechar o repositório. Já
+  decididos: front-end em Preact, banco no Supabase e subdomínio `finance.lucasemanuel.com.br` (item 19).
 - Ícone do app: o Lucas vai trocar depois.
 - IA: o Lucas cria a chave no Google AI Studio quando chegar o item de IA.
 - Open Finance: o Lucas cria a conta no Meu Pluggy e escolhe os bancos (até 5) quando chegar o item 27; perguntar à

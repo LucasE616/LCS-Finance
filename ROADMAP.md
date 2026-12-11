@@ -9,8 +9,8 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 
 1. 🟡 **Organização do projeto** (baixo). Feito em 09/12/2026: `CLAUDE.md`, este roadmap, `docs/ARQUITETURA.md`,
    `CONTRIBUTING.md`, `SECURITY.md`, template de PR e `CODEOWNERS`. **Falta:** o Lucas confirmar as decisões pendentes
-   (Supabase; domínio; quando fechar o repositório; Meu Pluggy; modelo de perfis). Front-end decidido em 10/12/2026:
-   Preact + Vite.
+   (quando fechar o repositório; Meu Pluggy; modelo de perfis). Decididos em 10/12/2026: front-end em Preact + Vite,
+   banco no Supabase e subdomínio `finance.lucasemanuel.com.br`.
 
 ## Fase 1 — Higiene da conta e do repositório
 
@@ -95,8 +95,9 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
     do primeiro usuário de fora.
 18. ⬜ **Repositório privado** (baixo). Fechar depois do item 4. Decidir se vale o GitHub Pro para manter os rulesets
     (no plano grátis eles não valem em repositório privado).
-19. 🔍 **Domínio próprio** (baixo). `.com.br` no Registro.br com DNS no Cloudflare, ou subdomínio do lucasemanuel.com.br
-    (sem custo). SPF/DMARC de bloqueio se o domínio não enviar e-mail.
+19. ⬜ **Subdomínio `finance.lucasemanuel.com.br`** (baixo). Decidido em 10/12/2026: domínio personalizado no projeto
+    `lcs-finance` do Pages, logo depois do item 4 (o Cloudflare cria o CNAME e o certificado). Nada muda no repositório
+    nem no projeto do site. Domínio próprio no Registro.br só se houver venda.
 
 ## Fase 7 — Venda (futuro)
 
@@ -114,5 +115,5 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 
 ## Ordem sugerida
 
-1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 30 → 12 → 13 → 14 → 26 → 27 → 28 → 32 → 34 → 31 → 33 → 16 → 17 → 18.
-Os itens 15, 19 a 23, 25 e 29 entram quando fizer sentido.
+1 → 2 → 3 → 4 → 19 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 30 → 12 → 13 → 14 → 26 → 27 → 28 → 32 → 34 → 31 → 33 → 16 → 17 → 18.
+Os itens 15, 20 a 23, 25 e 29 entram quando fizer sentido.
