@@ -129,9 +129,11 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 22. ⬜ **Parcelamentos no cartão** (médio). Compra parcelada gera as parcelas nas faturas seguintes.
 23. ⬜ **Orçamento por categoria** (médio). Meta mensal por categoria com alerta ao passar.
 24. ↪ **Importar extrato**. Incorporado ao item 26.
-25. ⬜ **Metas de economia** (baixo). Objetivo com valor e data, ligado ao Guardado.
+25. ✅ **Metas de economia** (baixo). Feito em 31/12/2026, ainda no protótipo: tela Metas (atalho M) com valor, prazo
+    opcional, quanto falta e quanto guardar por mês. O progresso vem de aportes ou do último saldo de uma conta do
+    Guardado (uma conta por meta). As três metas abertas mais próximas aparecem no Resumo.
 
 ## Ordem sugerida
 
 1 → 2 → 3 → 4 → 19 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 30 → 12 → 13 → 14 → 26 → 32 → 31 → 33 → 16 → 17 → 18.
-Os itens 15, 20 a 23 e 25 entram quando fizer sentido. Os itens 27, 28, 29 e 34 (integrações com bancos) estão adiados.
+Os itens 15 e 20 a 23 entram quando fizer sentido. Os itens 27, 28, 29 e 34 (integrações com bancos) estão adiados.

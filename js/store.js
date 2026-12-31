@@ -5,6 +5,7 @@
 //   Cartões            -> cards + invoices (+ invoiceNotes)
 //   Dinheiro Guardado  -> accounts + snapshots
 //   Devedores          -> people + debts (com pagamentos parciais)
+// Fora da planilha: metas de economia -> goals (com aportes ou ligadas a uma conta do Guardado)
 // Os cadastros (categorias, contas fixas, cartões, bancos e pessoas) e as preferências
 // ficam editáveis na tela Ajustes.
 import { seed } from "./seed.js";
@@ -58,7 +59,9 @@ export function isValid(d) {
     d &&
     d.version === VERSION &&
     ["categories", "transactions", "bills", "cards", "accounts", "snapshots", "people", "debts"].every((k) => Array.isArray(d[k])) &&
-    ["billValues", "invoices"].every((k) => d[k] && typeof d[k] === "object")
+    ["billValues", "invoices"].every((k) => d[k] && typeof d[k] === "object") &&
+    // As metas vieram depois: arquivos exportados antes delas continuam valendo
+    (d.goals == null || Array.isArray(d.goals))
   );
 }
 
@@ -105,6 +108,13 @@ export function normalize(d) {
     a.type ??= accType[a.id] ?? "digital";
     a.archived ??= false;
   });
+  d.goals ??= [];
+  d.goals.forEach((g) => {
+    g.deadline ??= null;
+    g.accountId ??= null;
+    g.note ??= "";
+    g.deposits ??= [];
+  });
   return d;
 }
 
@@ -138,6 +148,13 @@ export function snapshotTotal(snap) {
 }
 
 export const sortedSnapshots = () => [...state.snapshots].sort((a, b) => a.date.localeCompare(b.date));
+
+// Progresso da meta: soma dos aportes ou último saldo registrado da conta ligada a ela
+export function goalSaved(goal, s = state) {
+  if (!goal.accountId) return goal.deposits.reduce((sum, d) => sum + d.amount, 0);
+  const last = [...s.snapshots].sort((a, b) => a.date.localeCompare(b.date)).at(-1);
+  return last?.values[goal.accountId] || 0;
+}
 
 export function invoiceTotal(monthKey) {
   const row = state.invoices[monthKey] || {};

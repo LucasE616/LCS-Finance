@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>LCS Finance</title>
-    <meta name="description" content="Controle financeiro pessoal: entradas e saídas, contas fixas, cartões, dinheiro guardado e devedores." />
+    <meta name="description" content="Controle financeiro pessoal: entradas e saídas, contas fixas, cartões, dinheiro guardado, metas e devedores." />
     <meta name="author" content="Lucas Emanuel" />
     <meta name="theme-color" content="#08070b" />
     <meta
@@ -39,6 +39,7 @@
         <a href="#/fixos" data-route="fixos" title="Atalho: F" aria-keyshortcuts="F">Fixos</a>
         <a href="#/cartoes" data-route="cartoes" title="Atalho: C" aria-keyshortcuts="C">Cartões</a>
         <a href="#/guardado" data-route="guardado" title="Atalho: G" aria-keyshortcuts="G">Guardado</a>
+        <a href="#/metas" data-route="metas" title="Atalho: M" aria-keyshortcuts="M">Metas</a>
         <a href="#/devedores" data-route="devedores" title="Atalho: D" aria-keyshortcuts="D">Devedores</a>
         <a href="#/ajustes" data-route="ajustes" title="Atalho: A" aria-keyshortcuts="A">Ajustes</a>
       </nav>
@@ -89,7 +90,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4v4h6V4zM4 20h6v-3H4z" /></svg>
         <span>Resumo</span>
       </a>
-      <a href="#/lancamentos" data-route="lancamentos">
+      <a href="#/lancamentos" data-route="lancamentos" aria-label="Lançamentos">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg>
         <span>Lançam.</span>
       </a>
@@ -105,9 +106,13 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
         <span>Guardado</span>
       </a>
-      <a href="#/devedores" data-route="devedores">
+      <a href="#/metas" data-route="metas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4 3 4H5" /></svg>
+        <span>Metas</span>
+      </a>
+      <a href="#/devedores" data-route="devedores" aria-label="Devedores">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3" /></svg>
-        <span>Devedores</span>
+        <span>Deved.</span>
       </a>
       <a href="#/ajustes" data-route="ajustes">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M16 4v4M10 10v4M18 16v4" /></svg>

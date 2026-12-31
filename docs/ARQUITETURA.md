@@ -148,7 +148,7 @@ A resposta é separar **login** (quem entra) de **perfil** (o conjunto de dados 
 
 - **Perfil** (`spaces`): nome, tipo (`pf` pessoal, `pj` empresa, `compartilhado`), documento opcional (CPF/CNPJ, só para
   identificar e casar com o banco), moeda, preferências. Categorias, contas, cartões, contas fixas, lançamentos,
-  Guardado, Devedores e conexões bancárias pertencem a um perfil.
+  Guardado, Metas, Devedores e conexões bancárias pertencem a um perfil.
 - **Membros** (`space_members`): ligam logins a perfis com um papel:
   | Papel | Pode |
   |---|---|
@@ -329,6 +329,7 @@ pela participação do login no perfil (`is_member`).
 | `invoices` (mês, cartão, valor, pago) | Cartões |
 | `transactions` (data, tipo, valor, categoria, descrição, OBS) | Lançamentos |
 | `snapshots` + `snapshot_values` | Guardado |
+| `goals`, `goal_deposits` (valor, prazo, conta ligada opcional; aportes e retiradas) | Metas |
 | `people`, `debts`, `debt_payments` | Devedores |
 | `ai_usage` (contagem por usuário e dia) | Limite de uso da IA |
 | `bank_connections` (agregador, id da conexão, conta ligada, validade do consentimento) | Open Finance |

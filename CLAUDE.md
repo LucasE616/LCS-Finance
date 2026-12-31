@@ -63,7 +63,7 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
 | `js/seed.js` | Estado inicial **vazio**: categorias, contas fixas, cartões e contas com os nomes de coluna da planilha, sem valores |
 | `js/ui.js` | `html`/`raw`/`esc` (HTML seguro), ícones, campos, `openForm`, `confirmDialog`, `toast` |
 | `js/charts.js` | Gráficos em SVG (barras agrupadas, linha), tooltips e `niceStep` |
-| `js/views/*.js` | Uma tela por arquivo, cada uma exporta `{ render(), mount(root) }`: resumo, lancamentos, fixos, cartoes, guardado, devedores, ajustes, e `sheet.js` (tabela mensal compartilhada por Fixos e Cartões) |
+| `js/views/*.js` | Uma tela por arquivo, cada uma exporta `{ render(), mount(root) }`: resumo, lancamentos, fixos, cartoes, guardado, metas, devedores, ajustes, e `sheet.js` (tabela mensal compartilhada por Fixos e Cartões) |
 | `sw.js` | Service worker: navegação com rede primeiro, arquivos com cache primeiro e atualização por trás. **Suba `VERSION` a cada mudança de arquivo** |
 | `icons/`, `fonts/` | Ícones do PWA (⌘ + "LF") e JetBrains Mono com licença OFL |
 | `docs/ARQUITETURA.md` | Arquitetura alvo |
@@ -88,7 +88,9 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
   renderização, nunca no `#view` (senão duplicam).
 - Cadastros (Ajustes): arquivar esconde o item das telas, mas a coluna continua aparecendo nos anos em que tem valor
   (`visibleCols`). Excluir avisa quantos registros vão junto; categoria em uso pede para onde mover os lançamentos.
-- Atalhos: `R` `L` `F` `C` `G` `D` `A` (seções), `N` (novo lançamento), `/` e `Ctrl K` (paleta); ignorados enquanto se
+- Metas: aporte e retirada não viram lançamento (o dinheiro continua sendo do usuário). Meta ligada a uma conta usa o
+  último saldo do Guardado, e cada conta serve a uma meta só, para não contar o mesmo dinheiro duas vezes.
+- Atalhos: `R` `L` `F` `C` `G` `M` `D` `A` (seções), `N` (novo lançamento), `/` e `Ctrl K` (paleta); ignorados enquanto se
   digita, com `preventDefault`.
 - **CSP no `index.html`** (meta): nada de `<script>` ou `<style>` inline, `style=""` nem `on*=""`. Alterar `.style.x` pelo
   JavaScript é permitido. Ao migrar para o Cloudflare, o CSP vai para o `_headers` (ver ARQUITETURA.md, Segurança).
@@ -140,3 +142,4 @@ das sessões com IA, para a próxima não recomeçar do zero. Converse com o Luc
    Meu Pluggy (Fase 5b do roadmap), perfis PF/PJ com compartilhamento (Fase 4b) e bancos PJ (item 34).
 6. 10/12/2026: decisões de arquitetura fechadas (item 1): Preact + Vite, Supabase, subdomínio, repositório público até o
    item 18, licença proprietária, modelo de perfis confirmado; integrações com bancos adiadas.
+7. 31/12/2026: tela Metas no protótipo (item 25).

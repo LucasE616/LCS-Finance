@@ -9,15 +9,17 @@ import fixos from "./views/fixos.js";
 import cartoes from "./views/cartoes.js";
 import guardado, { openSnapshotForm } from "./views/guardado.js";
 import devedores, { openDebtForm } from "./views/devedores.js";
+import metas, { openGoalForm } from "./views/metas.js";
 import ajustes, { openCategoryForm, openBillForm, openCardForm, openAccountForm } from "./views/ajustes.js";
 
-const ROUTES = { resumo, lancamentos, fixos, cartoes, guardado, devedores, ajustes };
+const ROUTES = { resumo, lancamentos, fixos, cartoes, guardado, metas, devedores, ajustes };
 const TITLES = {
   resumo: "Resumo",
   lancamentos: "Lançamentos",
   fixos: "Fixos e previstos",
   cartoes: "Cartões",
   guardado: "Dinheiro guardado",
+  metas: "Metas",
   devedores: "Devedores",
   ajustes: "Ajustes",
 };
@@ -137,6 +139,7 @@ const COMMANDS = [
   { label: "Nova entrada", group: "Lançar", run: () => openTransactionForm(null, { type: "in" }) },
   { label: "Registrar saldos guardados", group: "Lançar", run: () => openSnapshotForm() },
   { label: "Novo devedor / empréstimo", group: "Lançar", run: () => openDebtForm() },
+  { label: "Nova meta", group: "Cadastrar", run: () => openGoalForm() },
   { label: "Nova categoria", group: "Cadastrar", run: () => openCategoryForm() },
   { label: "Nova conta fixa", group: "Cadastrar", run: () => openBillForm() },
   { label: "Novo cartão", group: "Cadastrar", run: () => openCardForm() },
@@ -213,7 +216,7 @@ if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) {
 }
 
 // --- Atalhos de teclado (como no site: uma letra por seção) --------------
-const KEYS = { r: "resumo", l: "lancamentos", f: "fixos", c: "cartoes", g: "guardado", d: "devedores", a: "ajustes" };
+const KEYS = { r: "resumo", l: "lancamentos", f: "fixos", c: "cartoes", g: "guardado", m: "metas", d: "devedores", a: "ajustes" };
 document.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();

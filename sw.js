@@ -2,7 +2,7 @@
 // Páginas: rede primeiro (pega a versão nova), cache se estiver offline.
 // Demais arquivos: cache primeiro, atualizando em segundo plano.
 // Ao mudar qualquer arquivo, suba VERSION para o navegador trocar o cache.
-const VERSION = "v4";
+const VERSION = "v5";
 const CACHE = `lcs-finance-${VERSION}`;
 const ASSETS = [
   "./",
@@ -22,6 +22,7 @@ const ASSETS = [
   "./js/views/fixos.js",
   "./js/views/cartoes.js",
   "./js/views/guardado.js",
+  "./js/views/metas.js",
   "./js/views/devedores.js",
   "./js/views/ajustes.js",
   "./fonts/jetbrains-mono-latin.woff2",

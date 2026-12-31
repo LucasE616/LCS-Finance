@@ -54,5 +54,6 @@ export function seed() {
     snapshots: [],
     people: [],
     debts: [],
+    goals: [],
   };
 }
