@@ -2,7 +2,7 @@
 // preferências e dados. Arquivar esconde um item das telas sem apagar o histórico dele.
 import * as store from "../store.js";
 import { html, raw, icon, field, moneyInput, options, openForm, confirmDialog, toast } from "../ui.js";
-import { money, parseMoney } from "../format.js";
+import { money, parseMoney, todayISO } from "../format.js";
 
 const SECTIONS = [
   ["categorias", "Categorias"],
@@ -28,7 +28,7 @@ function usage(key, id) {
     return { tx: s.transactions.filter((t) => t.categoryId === id).length, bills: s.bills.filter((b) => b.categoryId === id).length };
   if (key === "bills") return { months: Object.values(s.billValues).filter((r) => r[id]).length };
   if (key === "cards") return { months: Object.values(s.invoices).filter((r) => r[id] != null).length };
-  if (key === "accounts") return { snaps: s.snapshots.filter((x) => x.values[id] != null).length };
+  if (key === "accounts") return { snaps: s.snapshots.filter((x) => x.values[id] != null).length, goal: s.goals.find((g) => g.accountId === id) };
   if (key === "people") return { debts: s.debts.filter((d) => d.personId === id).length };
   return {};
 }
@@ -201,12 +201,20 @@ export function openAccountForm(acc = null) {
       label: raw(`${icon("trash").s} Excluir`),
       onClick: (dlg) => {
         dlg.close();
-        const n = usage("accounts", acc.id).snaps;
+        const { snaps: n, goal } = usage("accounts", acc.id);
         removeItem(
           "accounts",
           acc,
-          n ? `Os saldos dela em ${plural(n, "registro", "registros")} do Guardado também serão apagados. Para só esconder, use “Arquivado”.` : "A conta não tem saldos registrados.",
-          (st) => st.snapshots.forEach((x) => delete x.values[acc.id])
+          (n ? `Os saldos dela em ${plural(n, "registro", "registros")} do Guardado também serão apagados. Para só esconder, use “Arquivado”.` : "A conta não tem saldos registrados.") +
+            (goal ? ` A meta “${goal.name}” passa a ser acompanhada por aportes, começando do saldo atual.` : ""),
+          (st) => {
+            st.goals.forEach((g) => {
+              if (g.accountId !== acc.id) return;
+              const amount = store.goalSaved(g, st);
+              Object.assign(g, { accountId: null, deposits: amount > 0 ? [{ id: store.uid(), date: todayISO(), amount }] : [] });
+            });
+            st.snapshots.forEach((x) => delete x.values[acc.id]);
+          }
         );
       },
     },
@@ -326,6 +334,7 @@ function sectionHtml(id) {
         [Object.values(s.billValues).reduce((a, r) => a + Object.keys(r).length, 0), "valores de contas fixas"],
         [Object.values(s.invoices).reduce((a, r) => a + Object.keys(r).length, 0), "faturas"],
         [s.snapshots.length, "registros de saldo"],
+        [s.goals.length, "metas"],
         [s.debts.length, "registros de devedores"],
       ];
       return html`${head("Dados", "Tudo fica só neste navegador. Exporte de vez em quando para ter uma cópia ou levar para outro aparelho.")}

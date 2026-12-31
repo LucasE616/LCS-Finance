@@ -18,6 +18,7 @@ As seções seguem as abas da planilha de controle:
 | Fixos | Fixos-Previstos: contas do mês (vencimento dia 26), valores previstos, TOTAL e OBS |
 | Cartões | Fatura de cada cartão por mês, total, OBS e gráfico |
 | Guardado | Dinheiro Guardado: saldo de cada conta por data, comparação com o anterior e referência (maior valor) |
+| Metas | Objetivo com valor e prazo: quanto falta e quanto guardar por mês, por aportes ou pelo saldo de uma conta do Guardado |
 | Devedores | Quem deve, quanto, pagamentos parciais, pago ou em aberto |
 | Ajustes | Painel administrativo: categorias, contas fixas (vencimento, categoria, valor padrão), cartões (fechamento, vencimento, limite), bancos e contas, pessoas, preferências e dados |
 
@@ -29,7 +30,7 @@ As seções seguem as abas da planilha de controle:
 
 ## Atalhos
 
-`Ctrl K` paleta de comandos · `N` novo lançamento · `R` `L` `F` `C` `G` `D` `A` trocam de seção.
+`Ctrl K` paleta de comandos · `N` novo lançamento · `R` `L` `F` `C` `G` `M` `D` `A` trocam de seção.
 
 ## Rodar localmente
 

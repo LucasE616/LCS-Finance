@@ -15,9 +15,10 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 
 ## Fase 1 — Higiene da conta e do repositório
 
-2. ⬜ **Fluxo com `develop` e proteção das branches** (baixo). Criar a `develop` (padrão), ruleset na `main` e na `develop`
-   (sem push direto, sem force push, sem exclusão; só PR), como no lucasemanuel.com.br. Enquanto o repositório for público,
-   o ruleset é grátis.
+2. ✅ **Fluxo com `develop` e proteção das branches** (baixo). Feito em 10/12/2026: `develop` criada a partir da `main` e
+   definida como padrão; ruleset na `main` e na `develop` (sem exclusão, sem force push, só PR, com merge ou squash, sem
+   aprovação obrigatória porque o Lucas é o único revisor); exclusão automática das branches depois do merge. Enquanto o
+   repositório for público, o ruleset é grátis.
 3. ⬜ **Segurança da conta e do repositório** (baixo). 2FA no GitHub, e-mail noreply nos commits, Dependabot, varredura
    de segredos (secret scanning + push protection) e relato privado de vulnerabilidades.
 
@@ -128,9 +129,11 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ↪ incorporado a outro
 22. ⬜ **Parcelamentos no cartão** (médio). Compra parcelada gera as parcelas nas faturas seguintes.
 23. ⬜ **Orçamento por categoria** (médio). Meta mensal por categoria com alerta ao passar.
 24. ↪ **Importar extrato**. Incorporado ao item 26.
-25. ⬜ **Metas de economia** (baixo). Objetivo com valor e data, ligado ao Guardado.
+25. ✅ **Metas de economia** (baixo). Feito em 31/12/2026, ainda no protótipo: tela Metas (atalho M) com valor, prazo
+    opcional, quanto falta e quanto guardar por mês. O progresso vem de aportes ou do último saldo de uma conta do
+    Guardado (uma conta por meta). As três metas abertas mais próximas aparecem no Resumo.
 
 ## Ordem sugerida
 
 1 → 2 → 3 → 4 → 19 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 30 → 12 → 13 → 14 → 26 → 32 → 31 → 33 → 16 → 17 → 18.
-Os itens 15, 20 a 23 e 25 entram quando fizer sentido. Os itens 27, 28, 29 e 34 (integrações com bancos) estão adiados.
+Os itens 15 e 20 a 23 entram quando fizer sentido. Os itens 27, 28, 29 e 34 (integrações com bancos) estão adiados.

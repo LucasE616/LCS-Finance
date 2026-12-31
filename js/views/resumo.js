@@ -3,6 +3,7 @@ import * as store from "../store.js";
 import { html, icon } from "../ui.js";
 import { groupedBars, wireCharts } from "../charts.js";
 import { money, monthLabel, monthShort, addMonths, currentMonth } from "../format.js";
+import { openGoals, goalInfo, goalBar } from "./metas.js";
 import { monthNav, txItem, bindTxList, openTransactionForm } from "./lancamentos.js";
 
 const ui = { month: currentMonth() };
@@ -47,6 +48,8 @@ export default {
     const cats = [...byCat].sort((a, b) => b[1] - a[1]);
     const maxCat = cats[0]?.[1] || 1;
 
+    const goals = openGoals().slice(0, 3);
+
     const recent = s.transactions.filter((x) => x.date.startsWith(m)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8);
 
     return html`
@@ -61,8 +64,8 @@ export default {
         </div>
       </header>
       <div class="paper-body">
-        ${!s.transactions.length && !s.snapshots.length && !s.debts.length
-          ? html`<p class="paper-note"><strong>Tudo zerado.</strong> Comece pelo botão “Lançar” ou pelas abas Fixos, Cartões, Guardado e Devedores.
+        ${!s.transactions.length && !s.snapshots.length && !s.debts.length && !s.goals.length
+          ? html`<p class="paper-note"><strong>Tudo zerado.</strong> Comece pelo botão “Lançar” ou pelas abas Fixos, Cartões, Guardado, Metas e Devedores.
               Os dados ficam só neste navegador; no rodapé dá para exportar e importar.</p>`
           : ""}
         <div class="stats">
@@ -107,6 +110,21 @@ export default {
             </div>
           </section>
         </div>
+
+        ${goals.length
+          ? html`<section class="paper-section">
+              <h2 class="section-title">Metas <a class="btn btn-small btn-ghost" href="#/metas">Ver todas</a></h2>
+              <ul class="bars">
+                ${goals.map((x) => {
+                  const i = goalInfo(x);
+                  return html`<li>
+                    <div class="bar-label"><span>${x.name} · ${i.percent}%</span><span class="num">${money(i.saved)} de ${money(x.target)}</span></div>
+                    ${goalBar(x)}
+                  </li>`;
+                })}
+              </ul>
+            </section>`
+          : ""}
       </div>`;
   },
 

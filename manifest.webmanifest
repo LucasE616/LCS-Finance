@@ -2,7 +2,7 @@
   "id": "./",
   "name": "LCS Finance — Controle financeiro",
   "short_name": "LCS Finance",
-  "description": "Controle financeiro pessoal: entradas e saídas, fixos, cartões, dinheiro guardado e devedores.",
+  "description": "Controle financeiro pessoal: entradas e saídas, fixos, cartões, dinheiro guardado, metas e devedores.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./#/resumo",

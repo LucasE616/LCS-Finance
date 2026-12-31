@@ -883,15 +883,16 @@ table.sheet {
     right: 0;
     bottom: 0;
     z-index: 15;
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    display: flex;
     height: var(--tabbar-h);
     padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
     border-top: 1px solid var(--border);
     background: color-mix(in srgb, var(--bg) 92%, transparent);
     backdrop-filter: blur(10px);
   }
+  /* Largura pelo rótulo, não em partes iguais: são oito itens em telas de até 320px */
   .tabbar a {
+    flex: 1 1 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -904,6 +905,10 @@ table.sheet {
   }
   .tabbar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .tabbar a[aria-current="page"] { color: var(--accent); }
+}
+
+@media (max-width: 360px) {
+  .tabbar a { font-size: 0.56rem; }
 }
 
 @media (max-width: 560px) {
@@ -1001,6 +1006,7 @@ td .th-btn { font-family: var(--mono); font-size: 0.85rem; }
 }
 .hide-values :is(.num, .stat-value, .cell-btn:not(.note-btn)):is(:hover, :focus-visible) { filter: none; }
 .bar-fill.is-high { background: var(--neg); }
+.bar-fill.is-done { background: var(--pos); }
 
 /* Com o menu de 7 seções, a busca vira só o ícone antes do menu ir para a barra inferior */
 @media (max-width: 1180px) {
@@ -1010,3 +1016,20 @@ td .th-btn { font-family: var(--mono); font-size: 0.85rem; }
   .cmd-search-text,
   .cmd-search-kbd { display: none; }
 }
+
+/* --- Metas --------------------------------------------------------------- */
+.items > li.goal { display: block; }
+/* O ◆ acompanha o nome, não o meio do bloco */
+.items > li.goal::before { top: 1.3rem; }
+.goal-top { display: flex; align-items: center; gap: 0.75rem; }
+.goal .bar-track { margin: 0.55rem 0 0.4rem; }
+.goal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.15rem 1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.goal-foot .num { color: var(--text); }
+.stat-value.stat-text { font-size: 1.1rem; }
